@@ -1,139 +1,52 @@
-<!DOCTYPE html>
-<html lang="pt-BR">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>arckhe-docker-moltbot-open — ARCKHÉ AI</title>
-<link rel="icon" href="https://linnoff88-dev.github.io/arckhe-docker-moltbot-open/capa/favicon.ico" type="image/x-icon">
-<style>
-*{box-sizing:border-box;margin:0;padding:0}
-body{font-family:Sora,'Segoe UI',system-ui,sans-serif;background:#0a0a14;color:#e8e6e0;min-height:100vh;line-height:1.6}
-.hero{background:radial-gradient(ellipse at 30% 20%,#1a1a2e 0%,#0a0a14 70%);padding:3rem 1.5rem;text-align:center;border-bottom:1px solid #26263a}
-.hero h1{font-size:2.3rem;background:linear-gradient(135deg,#6C67BD,#697B93);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
-.hero p{color:#AA85B1;margin:1rem auto;max-width:700px}
-.nav{display:flex;gap:.8rem;justify-content:center;flex-wrap:wrap;padding:1rem}
-.nav a{color:#697B93;text-decoration:none;padding:.5rem 1rem;border:1px solid #26263a;border-radius:8px}
-.nav a:hover{border-color:#6C67BD;color:#6C67BD}
-.wrap{max-width:860px;margin:0 auto;padding:2rem 1.5rem}
-.wrap h2{color:#6C67BD;font-size:1.3rem;margin:1.8rem 0 .8rem;border-bottom:1px solid #26263a;padding-bottom:.4rem}
-.wrap h3{color:#AA85B1;font-size:1.05rem;margin:1rem 0 .5rem}
-.wrap p{margin:.8rem 0}
-.wrap strong{color:#AA85B1}
-.wrap a{color:#697B93}
-.wrap ul,.wrap ol{margin:.8rem 0 .8rem 1.3rem}
-.wrap li{margin:.4rem 0}
-pre{background:#14141f;border:1px solid #26263a;border-radius:8px;padding:1rem;overflow-x:auto;margin:1rem 0;font-size:.85rem;color:#d8b4fe}
-code{background:#1a1a2e;padding:.1rem .3rem;border-radius:4px;color:#AA85B1;font-size:.9em}
-table{width:100%;border-collapse:collapse;margin:1rem 0;font-size:.88rem}
-th{background:#14141f;color:#6C67BD;text-align:left;padding:.6rem;border:1px solid #26263a}
-td{padding:.6rem;border:1px solid #26263a;color:#c7c2d0}
-img{max-width:100%;height:auto;border-radius:8px;margin:1rem 0}
-.rodape{text-align:center;padding:2rem;color:#6b6880;font-size:.85rem}
-.rodape a{color:#697B93}
-</style>
-</head>
-<body>
-<div class="hero"><h1>arckhe-docker-moltbot-open</h1><p>Setup Docker para o [Moltbot](https://molt.bot) — um assistente pessoal de IA com segurança reforçada de fábrica.</p></div>
-<div class="nav"><a href="https://linnoff88-dev.github.io/arckhe-docker-moltbot-open/">Início</a><a href="https://linnoff88-dev.github.io/arckhe-docker-moltbot-open/guia/">Guia</a></div>
-<div class="wrap">
-<p><a href="capa/capa.png">![arckhe-docker-moltbot-open — ARCKHÉ AI</a>](https://linnoff88-dev.github.io/arckhe-docker-moltbot-open/)</p>
-<p></p></p>
-<h1>🤖 Docker Moltbot</h1>
-<p></p></p>
-<p><a href="https://img.shields.io/badge/Docker-Ready-2496ED?logo=docker&logoColor=white">![Docker</a>](https://www.docker.com/)</p>
-<p><a href="https://img.shields.io/badge/Node.js-22-339933?logo=nodedotjs&logoColor=white">![Node.js</a>](https://nodejs.org/)</p>
-<p><a href="https://img.shields.io/badge/License-MIT-yellow.svg">![License: MIT</a>](LICENSE)</p>
-<p><a href="https://img.shields.io/badge/Security-Hardened-green?logo=shieldsdotio">![Security Hardened</a>](SECURITY.md)</p>
-<p><a href="https://img.shields.io/badge/Docs-docs.molt.bot-blue">![Docs</a>](https://docs.molt.bot)</p>
-<p><a href="https://img.shields.io/badge/Discord-Join-5865F2?logo=discord&logoColor=white">![Discord</a>](https://discord.gg/clawd)</p>
-<p>Setup Docker para o <a href="https://molt.bot">Moltbot</a> — um assistente pessoal de IA com segurança reforçada de fábrica.</p>
-<p>> <strong>Moltbot</strong> (antigo Clawdbot) é um assistente de IA que roda na sua própria máquina. Ele se conecta a LLMs (Claude, GPT, Gemini, etc.), tem ferramentas (busca na web, execução de código, gerenciamento de arquivos, controle de navegador) e conversa com você via Telegram, WhatsApp, Discord, webchat e mais. Este repo te dá um setup Docker pronto pra rodar com boas práticas de segurança já configuradas.</p>
-<p>> ⚠️ <strong>Nota (Jan 2026):</strong> O rebrand para Moltbot está em andamento. O pacote npm <code>moltbot</code> é atualmente um shim de compatibilidade. Este setup Docker instala o <code>clawdbot</code> (o runtime completo) e vai trocar automaticamente para <code>moltbot</code> quando o pacote completo for publicado. Não precisa fazer nada — é só rebuildar quando uma nova versão for anunciada.</p>
-<p>---</p>
-<h2>✨ Funcionalidades</h2>
-<ul>
-<li>🔒 <strong>Segurança reforçada</strong> — segue o <a href="SECURITY.md">Checklist Top 10 de Segurança</a></li>
-<li>🐳 <strong>Setup em um comando</strong> — <code>docker compose up -d</code></li>
-<li>🔐 <strong>Secrets via variáveis de ambiente</strong> — sem credenciais em texto puro nos arquivos de config</li>
-<li>👤 <strong>Container não-root</strong> — roda como usuário sem privilégios <code>moltbot</code></li>
-<li>📝 <strong>Logging habilitado</strong> — trilha de auditoria por padrão</li>
-<li>📱 <strong>Multi-canal</strong> — Telegram, WhatsApp, Discord, Slack, webchat e mais</li>
-<li>🎙️ <strong>Transcrição de áudio</strong> — Faster Whisper incluso (opcional)</li>
-<li>🛠️ <strong>Ferramentas integradas</strong> — acesso ao shell, busca na web, controle de navegador, execução de código</li>
-<li>🧠 <strong>200+ modelos via OpenRouter</strong> — Claude, GPT, Gemini, Llama, DeepSeek e mais com uma única API key</li>
-<li>🪟 <strong>Compatível com Windows</strong> — <code>.gitattributes</code> força terminações LF, Dockerfile corrige CRLF</li>
-<li>🔄 <strong>Auto-restart</strong> — política de reinício <code>unless-stopped</code></li>
-<li>🌐 <strong>Rede segura</strong> — gateway vinculado ao loopback, isolamento de rede Docker disponível</li>
-</ul>
-<p>---</p>
-<h2>📋 Pré-requisitos</h2>
-<table>
-<tr><th>Plataforma</th><th>Requisito</th><th>Instalação</th></tr>
-<tr><th>**Windows**</th><th>Docker Desktop</th><th>[docker.com/products/docker-desktop](https://www.docker.com/products/docker-desktop/)</th></tr>
-<tr><th>**Windows**</th><th>Git</th><th>[git-scm.com](https://git-scm.com/download/win)</th></tr>
-<tr><th>**Mac**</th><th>Docker Desktop</th><th>[docker.com/products/docker-desktop](https://www.docker.com/products/docker-desktop/)</th></tr>
-<tr><th>**Linux**</th><th>Docker Engine + Compose V2</th><th>Ver instruções abaixo</th></tr>
-</table>
-<p>---</p>
-<h2>🐳 Instalação do Docker</h2>
-<h3>Windows</h3>
-<p>1. <strong>Baixe o Docker Desktop:</strong></p>
-<ul>
-<li>Acesse <a href="https://www.docker.com/products/docker-desktop/">docker.com/products/docker-desktop</a></li>
-<li>Clique em "Download for Windows"</li>
-</ul>
-<p>2. <strong>Execute o instalador:</strong></p>
-<ul>
-<li>Abra o arquivo <code>.exe</code> baixado</li>
-<li>Aceite os termos e siga o wizard de instalação</li>
-<li>O instalador vai pedir para habilitar o <strong>WSL 2</strong> — aceite</li>
-</ul>
-<p>3. <strong>Reinicie o computador</strong> (se solicitado)</p>
-<p>4. <strong>Inicie o Docker Desktop:</strong></p>
-<ul>
-<li>Abra pelo menu Iniciar</li>
-<li>Espere até aparecer "Docker is running" (ícone 🐳 na bandeja do sistema)</li>
-</ul>
-<p>5. <strong>Verifique a instalação:</strong></p>
-<pre>
+<!DOCTYPE html> <html lang="pt-BR"> <head> <script> (function () {
+    try {
+      var html = document.documentElement;
+      var DEF = { theme: 'papel', font: 'serif', fontScale: 100, lineWidth: 66 };
+      var p = clone(DEF);
+      function clone(o) { var r = {}; for (var x in o) r[x] = o[x]; return r; }
+      try {
+        var raw = localStorage.getItem('arckhe.prefs');
+        if (raw) {
+          var parsed = JSON.parse(raw);
+          if (parsed && typeof parsed === 'object') {
+            for (var k in DEF) if (parsed[k] != null) p[k] = parsed[k];
+          }
+        }
+      } catch (e) { p = clone(DEF); }
+      var THEMES = { 'papel': { attr: 'papel', cs: 'light' }, 'sepia': { attr: 'sepia', cs: 'light' }, 'escuro': { attr: 'escuro', cs: 'dark' }, 'dark': { attr: 'escuro', cs: 'dark' } };
+      var t = THEMES[p.theme] || THEMES['papel'];
+      html.setAttribute('data-theme', t.attr);
+      html.style.colorScheme = t.cs;
+      var font = (p.font === 'sans' || p.font === 'hyperlegible') ? p.font : 'serif';
+      html.setAttribute('data-font', font);
+      var s = html.style;
+      var scale = (+p.fontScale || 100);
+      s.setProperty('--fontscale', scale + '%');
+      html.setAttribute('data-fontscale', String(scale));
+      var lw = (+p.lineWidth || 66);
+      s.setProperty('--measure', lw + 'ch');
+      html.setAttribute('data-line-width', lw <= 62 ? 'estreito' : (lw >= 70 ? 'largo' : 'medio'));
+    } catch (err) {
+      try { document.documentElement.setAttribute('data-theme', 'papel'); document.documentElement.style.colorScheme = 'light'; } catch (e) {}
+    }
+  })(); </script> <meta charset="UTF-8"> <meta name="viewport" content="width=device-width,initial-scale=1"> <title>arckhe-docker-moltbot-open — ARCKHÉ AI</title> <link rel="icon" href="https://linnoff88-dev.github.io/arckhe-docker-moltbot-open/capa/favicon.ico" type="image/x-icon"> <style>*{box-sizing:border-box;margin:0;padding:0}body{font-family:Sora,'Segoe UI',system-ui,sans-serif;background:#0a0a14;color:#e8e6e0;min-height:100vh;line-height:1.6}.hero{background:radial-gradient(ellipse at 30% 20%,#1a1a2e 0,#0a0a14 70%);padding:3rem 1.5rem;text-align:center;border-bottom:1px solid #26263a}.hero h1{font-size:2.3rem;background:linear-gradient(135deg,#6c67bd,#697b93);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}.hero p{color:#aa85b1;margin:1rem auto;max-width:700px}.nav{display:flex;gap:.8rem;justify-content:center;flex-wrap:wrap;padding:1rem}.nav a{color:#697b93;text-decoration:none;padding:.5rem 1rem;border:1px solid #26263a;border-radius:8px}.nav a:hover{border-color:#6c67bd;color:#6c67bd}.wrap{max-width:860px;margin:0 auto;padding:2rem 1.5rem}.wrap h2{color:#6c67bd;font-size:1.3rem;margin:1.8rem 0 .8rem;border-bottom:1px solid #26263a;padding-bottom:.4rem}.wrap h3{color:#aa85b1;font-size:1.05rem;margin:1rem 0 .5rem}.wrap p{margin:.8rem 0}.wrap strong{color:#aa85b1}.wrap a{color:#697b93}.wrap ol,.wrap ul{margin:.8rem 0 .8rem 1.3rem}.wrap li{margin:.4rem 0}pre{background:#14141f;border:1px solid #26263a;border-radius:8px;padding:1rem;overflow-x:auto;margin:1rem 0;font-size:.85rem;color:#d8b4fe}code{background:#1a1a2e;padding:.1rem .3rem;border-radius:4px;color:#aa85b1;font-size:.9em}table{width:100%;border-collapse:collapse;margin:1rem 0;font-size:.88rem}th{background:#14141f;color:#6c67bd;text-align:left;padding:.6rem;border:1px solid #26263a}td{padding:.6rem;border:1px solid #26263a;color:#c7c2d0}img{max-width:100%;height:auto;border-radius:8px;margin:1rem 0}.rodape{text-align:center;padding:2rem;color:#6b6880;font-size:.85rem}.rodape a{color:#697b93}/* arckhe-reading-controls */html[data-theme=papel] body{background:#F6F1E7;color:#2A2620}html[data-theme=sepia] body{background:#ECE0C9;color:#43331F}html[data-theme=escuro] body{background:#0E0D14;color:#ECE6D9}html[data-font=sans]{--serif:var(--sans)}html[data-font=hyperlegible]{--serif:"Atkinson Hyperlegible",system-ui,sans-serif;--sans:"Atkinson Hyperlegible",system-ui,sans-serif}html[data-fontscale="112"]{zoom:1.12}html[data-fontscale="125"]{zoom:1.25}html[data-fontscale="90"]{zoom:.9}html[data-font=serif] body{font-family:var(--serif,Georgia,"Times New Roman",serif)}html[data-font=sans] body{font-family:var(--sans,system-ui,Segoe UI,Roboto,sans-serif)}html[data-line-width="62"],html[data-line-width=estreito] main,html[data-line-width="62"] .wrap,html[data-line-width="62"] .container,html[data-line-width="62"] .content{max-width:54ch;margin-left:auto;margin-right:auto}html[data-line-width="70"],html[data-line-width=largo] main,html[data-line-width="70"] .wrap,html[data-line-width="70"] .container,html[data-line-width="70"] .content{max-width:78ch;margin-left:auto;margin-right:auto}.rc-panel{position:fixed;left:14px;bottom:14px;z-index:9998;display:flex;flex-wrap:wrap;gap:4px;max-width:min(560px,calc(100vw - 28px));padding:6px;border-radius:12px;background:color-mix(in srgb,var(--bg,#0E0D14) 85%,transparent);border:1px solid var(--line,#2A2637);backdrop-filter:blur(8px)}.rc-group{display:flex;overflow:hidden;border:1px solid var(--line,#2A2637);border-radius:8px}.rc-btn{background:transparent;border:0;border-right:1px solid var(--line,#2A2637);color:var(--muted,#948DA6);font:600 11px/1 var(--mono,ui-monospace,monospace);letter-spacing:.04em;padding:6px 9px;cursor:pointer}.rc-group .rc-btn:last-child{border-right:0}.rc-btn:hover{color:var(--ink,#ECE6D9);background:rgba(128,128,128,.14)}.rc-btn.is-active,.rc-btn[aria-pressed=true]{background:var(--accent,#6C67BD);color:var(--accent-ink,#FFFFFF)}@media(max-width:640px){.rc-panel{left:8px;right:8px;max-width:none}}</style> </head> <body> <div class="hero"><h1>arckhe-docker-moltbot-open</h1><p>Setup Docker para o [Moltbot](https://molt.bot) — um assistente pessoal de IA com segurança reforçada de fábrica.</p></div> <div class="nav"><a href="https://linnoff88-dev.github.io/arckhe-docker-moltbot-open/">Início</a><a href="https://linnoff88-dev.github.io/arckhe-docker-moltbot-open/guia/">Guia</a></div> <div class="wrap"> <p><a href="https://linnoff88-dev.github.io/arckhe-docker-moltbot-open/guia/">![arckhe-docker-moltbot-open — ARCKHÉ AI</a>](https://linnoff88-dev.github.io/arckhe-docker-moltbot-open/)</p> <p></p><p></p> <h1>🤖 Docker Moltbot</h1> <p></p><p></p> <p><a href="https://img.shields.io/badge/Docker-Ready-2496ED?logo=docker&logoColor=white">![Docker</a>](https://www.docker.com/)</p> <p><a href="https://img.shields.io/badge/Node.js-22-339933?logo=nodedotjs&logoColor=white">![Node.js</a>](https://nodejs.org/)</p> <p><a href="https://img.shields.io/badge/License-MIT-yellow.svg">![License: MIT</a>](https://linnoff88-dev.github.io/arckhe-docker-moltbot-open/guia/)</p> <p><a href="https://img.shields.io/badge/Security-Hardened-green?logo=shieldsdotio">![Security Hardened</a>](https://linnoff88-dev.github.io/arckhe-docker-moltbot-open/guia/)</p> <p><a href="https://img.shields.io/badge/Docs-docs.molt.bot-blue">![Docs</a>](https://docs.molt.bot)</p> <p><a href="https://img.shields.io/badge/Discord-Join-5865F2?logo=discord&logoColor=white">![Discord</a>](https://discord.gg/clawd)</p> <p>Setup Docker para o <a href="https://molt.bot">Moltbot</a> — um assistente pessoal de IA com segurança reforçada de fábrica.</p> <p>> <strong>Moltbot</strong> (antigo Clawdbot) é um assistente de IA que roda na sua própria máquina. Ele se conecta a LLMs (Claude, GPT, Gemini, etc.), tem ferramentas (busca na web, execução de código, gerenciamento de arquivos, controle de navegador) e conversa com você via Telegram, WhatsApp, Discord, webchat e mais. Este repo te dá um setup Docker pronto pra rodar com boas práticas de segurança já configuradas.</p> <p>> ⚠️ <strong>Nota (Jan 2026):</strong> O rebrand para Moltbot está em andamento. O pacote npm <code>moltbot</code> é atualmente um shim de compatibilidade. Este setup Docker instala o <code>clawdbot</code> (o runtime completo) e vai trocar automaticamente para <code>moltbot</code> quando o pacote completo for publicado. Não precisa fazer nada — é só rebuildar quando uma nova versão for anunciada.</p> <p>---</p> <h2>✨ Funcionalidades</h2> <ul> <li>🔒 <strong>Segurança reforçada</strong> — segue o <a href="https://linnoff88-dev.github.io/arckhe-docker-moltbot-open/guia/">Checklist Top 10 de Segurança</a></li> <li>🐳 <strong>Setup em um comando</strong> — <code>docker compose up -d</code></li> <li>🔐 <strong>Secrets via variáveis de ambiente</strong> — sem credenciais em texto puro nos arquivos de config</li> <li>👤 <strong>Container não-root</strong> — roda como usuário sem privilégios <code>moltbot</code></li> <li>📝 <strong>Logging habilitado</strong> — trilha de auditoria por padrão</li> <li>📱 <strong>Multi-canal</strong> — Telegram, WhatsApp, Discord, Slack, webchat e mais</li> <li>🎙️ <strong>Transcrição de áudio</strong> — Faster Whisper incluso (opcional)</li> <li>🛠️ <strong>Ferramentas integradas</strong> — acesso ao shell, busca na web, controle de navegador, execução de código</li> <li>🧠 <strong>200+ modelos via OpenRouter</strong> — Claude, GPT, Gemini, Llama, DeepSeek e mais com uma única API key</li> <li>🪟 <strong>Compatível com Windows</strong> — <code>.gitattributes</code> força terminações LF, Dockerfile corrige CRLF</li> <li>🔄 <strong>Auto-restart</strong> — política de reinício <code>unless-stopped</code></li> <li>🌐 <strong>Rede segura</strong> — gateway vinculado ao loopback, isolamento de rede Docker disponível</li> </ul> <p>---</p> <h2>📋 Pré-requisitos</h2> <table> <tr><th>Plataforma</th><th>Requisito</th><th>Instalação</th></tr> <tr><th>**Windows**</th><th>Docker Desktop</th><th>[docker.com/products/docker-desktop](https://www.docker.com/products/docker-desktop/)</th></tr> <tr><th>**Windows**</th><th>Git</th><th>[git-scm.com](https://git-scm.com/download/win)</th></tr> <tr><th>**Mac**</th><th>Docker Desktop</th><th>[docker.com/products/docker-desktop](https://www.docker.com/products/docker-desktop/)</th></tr> <tr><th>**Linux**</th><th>Docker Engine + Compose V2</th><th>Ver instruções abaixo</th></tr> </table> <p>---</p> <h2>🐳 Instalação do Docker</h2> <h3>Windows</h3> <p>1. <strong>Baixe o Docker Desktop:</strong></p> <ul> <li>Acesse <a href="https://www.docker.com/products/docker-desktop/">docker.com/products/docker-desktop</a></li> <li>Clique em "Download for Windows"</li> </ul> <p>2. <strong>Execute o instalador:</strong></p> <ul> <li>Abra o arquivo <code>.exe</code> baixado</li> <li>Aceite os termos e siga o wizard de instalação</li> <li>O instalador vai pedir para habilitar o <strong>WSL 2</strong> — aceite</li> </ul> <p>3. <strong>Reinicie o computador</strong> (se solicitado)</p> <p>4. <strong>Inicie o Docker Desktop:</strong></p> <ul> <li>Abra pelo menu Iniciar</li> <li>Espere até aparecer "Docker is running" (ícone 🐳 na bandeja do sistema)</li> </ul> <p>5. <strong>Verifique a instalação:</strong></p> <pre>
    docker --version
    docker compose version
-</pre>
-<p>> ⚠️ <strong>WSL 2 não instalado?</strong> Se o Docker Desktop pedir para instalar o WSL 2, siga as instruções na tela. Isso é necessário para rodar containers Linux no Windows.</p>
-<p>> ⚠️ <strong>Erro "WSL docker-desktop Stopped"?</strong> Abra o Docker Desktop pelo menu Iniciar — ele inicia o WSL automaticamente.</p>
-<h3>Linux (Ubuntu/Debian)</h3>
-<p>O Docker Compose V2 já vem integrado ao Docker Engine (comando <code>docker compose</code>, sem hífen).</p>
-<p>1. <strong>Instale o Docker</strong> (script oficial):</p>
-<pre>
+</pre> <p>> ⚠️ <strong>WSL 2 não instalado?</strong> Se o Docker Desktop pedir para instalar o WSL 2, siga as instruções na tela. Isso é necessário para rodar containers Linux no Windows.</p> <p>> ⚠️ <strong>Erro "WSL docker-desktop Stopped"?</strong> Abra o Docker Desktop pelo menu Iniciar — ele inicia o WSL automaticamente.</p> <h3>Linux (Ubuntu/Debian)</h3> <p>O Docker Compose V2 já vem integrado ao Docker Engine (comando <code>docker compose</code>, sem hífen).</p> <p>1. <strong>Instale o Docker</strong> (script oficial):</p> <pre>
    curl -fsSL https://get.docker.com | sh
-</pre>
-<p>2. <strong>Inicie o serviço:</strong></p>
-<pre>
+</pre> <p>2. <strong>Inicie o serviço:</strong></p> <pre>
    sudo systemctl start docker
-</pre>
-<p>3. <strong>Habilite no boot:</strong></p>
-<pre>
+</pre> <p>3. <strong>Habilite no boot:</strong></p> <pre>
    sudo systemctl enable docker
-</pre>
-<p>4. <strong>Verifique se está rodando:</strong></p>
-<pre>
+</pre> <p>4. <strong>Verifique se está rodando:</strong></p> <pre>
    sudo systemctl status docker
-</pre>
-<p>> Deve mostrar <code>Active: active (running)</code>. Pressione <code>q</code> para sair.</p>
-<p>5. <strong>Adicione seu usuário ao grupo docker</strong> (para rodar sem <code>sudo</code>):</p>
-<pre>
+</pre> <p>> Deve mostrar <code>Active: active (running)</code>. Pressione <code>q</code> para sair.</p> <p>5. <strong>Adicione seu usuário ao grupo docker</strong> (para rodar sem <code>sudo</code>):</p> <pre>
    sudo usermod -aG docker $USER
-</pre>
-<p>6. <strong>Faça logout e login novamente</strong> para aplicar a mudança</p>
-<p>7. <strong>Verifique a instalação:</strong></p>
-<pre>
+</pre> <p>6. <strong>Faça logout e login novamente</strong> para aplicar a mudança</p> <p>7. <strong>Verifique a instalação:</strong></p> <pre>
    docker --version
    docker compose version
    docker ps  # Deve mostrar lista vazia (sem erro)
-</pre>
-<h3>Linux (Alternativa: via apt)</h3>
-<p>Se preferir usar o pacote do Ubuntu (pode ser versão mais antiga):</p>
-<pre>
+</pre> <h3>Linux (Alternativa: via apt)</h3> <p>Se preferir usar o pacote do Ubuntu (pode ser versão mais antiga):</p> <pre>
 sudo apt update
 sudo apt install -y docker.io
 sudo systemctl start docker
@@ -141,98 +54,50 @@ sudo systemctl enable docker
 sudo systemctl status docker  # Verificar se está rodando
 sudo usermod -aG docker $USER
 # Faça logout e login novamente
-</pre>
-<h3>Mac</h3>
-<p>1. <strong>Baixe o Docker Desktop:</strong></p>
-<ul>
-<li>Acesse <a href="https://www.docker.com/products/docker-desktop/">docker.com/products/docker-desktop</a></li>
-<li>Escolha a versão para seu chip (Intel ou Apple Silicon)</li>
-</ul>
-<p>2. <strong>Arraste para Applications</strong> e abra o Docker Desktop</p>
-<p>3. <strong>Verifique a instalação:</strong></p>
-<pre>
+</pre> <h3>Mac</h3> <p>1. <strong>Baixe o Docker Desktop:</strong></p> <ul> <li>Acesse <a href="https://www.docker.com/products/docker-desktop/">docker.com/products/docker-desktop</a></li> <li>Escolha a versão para seu chip (Intel ou Apple Silicon)</li> </ul> <p>2. <strong>Arraste para Applications</strong> e abra o Docker Desktop</p> <p>3. <strong>Verifique a instalação:</strong></p> <pre>
    docker --version
    docker compose version
-</pre>
-<h3>Subindo o Container (Linux/Mac)</h3>
-<p>Após instalar o Docker, siga estes passos para colocar o Moltbot no ar:</p>
-<p>1. <strong>Clone o repositório:</strong></p>
-<pre>
+</pre> <h3>Subindo o Container (Linux/Mac)</h3> <p>Após instalar o Docker, siga estes passos para colocar o Moltbot no ar:</p> <p>1. <strong>Clone o repositório:</strong></p> <pre>
    git clone https://github.com/linnoff88-dev/arckhe-docker-moltbot-open.git
    cd docker-moltbot-open
-</pre>
-<p>2. <strong>Configure o arquivo <code>.env</code>:</strong></p>
-<pre>
+</pre> <p>2. <strong>Configure o arquivo <code>.env</code>:</strong></p> <pre>
    cp .env.example .env
    nano .env  # ou use seu editor preferido
-</pre>
-<p>3. <strong>Preencha as variáveis obrigatórias no <code>.env</code>:</strong></p>
-<pre>
+</pre> <p>3. <strong>Preencha as variáveis obrigatórias no <code>.env</code>:</strong></p> <pre>
    GATEWAY_AUTH_TOKEN=seu-token-seguro-aqui    # Gere com: openssl rand -hex 24
    OPENROUTER_API_KEY=sk-or-v1-sua-chave-aqui  # Obtenha em openrouter.ai/keys
-</pre>
-<p>4. <strong>Configure canais de mensagem</strong> (opcional):</p>
-<pre>
+</pre> <p>4. <strong>Configure canais de mensagem</strong> (opcional):</p> <pre>
    # Telegram - crie um bot com @BotFather no Telegram
    TELEGRAM_BOT_TOKEN=123456:ABC-seu-token-do-botfather
-</pre>
-<p>5. <strong>Suba o container:</strong></p>
-<pre>
+</pre> <p>5. <strong>Suba o container:</strong></p> <pre>
    docker compose up -d
-</pre>
-<p>6. <strong>Verifique se está rodando:</strong></p>
-<pre>
+</pre> <p>6. <strong>Verifique se está rodando:</strong></p> <pre>
    docker compose ps      # Status do container
    docker compose logs    # Ver logs (Ctrl+C para sair)
-</pre>
-<p>7. <strong>Configure o WhatsApp</strong> (opcional):</p>
-<pre>
+</pre> <p>7. <strong>Configure o WhatsApp</strong> (opcional):</p> <pre>
    docker exec -it moltbot clawdbot channels login whatsapp
    # Escaneie o QR code com seu celular
-</pre>
-<p>8. <strong>Acesse o webchat:</strong></p>
-<pre>
+</pre> <p>8. <strong>Acesse o webchat:</strong></p> <pre>
    http://localhost:18789/chat
-</pre>
-<p>> Use o <code>GATEWAY_AUTH_TOKEN</code> que você configurou no <code>.env</code> para autenticar.</p>
-<p>> 💡 Veja as seções <a href="#-configuração-do-telegram">Configuração do Telegram</a> e <a href="#-configuração-do-whatsapp">Configuração do WhatsApp</a> para instruções detalhadas.</p>
-<p>---</p>
-<h2>🚀 Início Rápido</h2>
-<h3>Passo 1: Clone o repo</h3>
-<p><strong>Linux / Mac:</strong></p>
-<pre>
+</pre> <p>> Use o <code>GATEWAY_AUTH_TOKEN</code> que você configurou no <code>.env</code> para autenticar.</p> <p>> 💡 Veja as seções <a href="#-configuração-do-telegram">Configuração do Telegram</a> e <a href="#-configuração-do-whatsapp">Configuração do WhatsApp</a> para instruções detalhadas.</p> <p>---</p> <h2>🚀 Início Rápido</h2> <h3>Passo 1: Clone o repo</h3> <p><strong>Linux / Mac:</strong></p> <pre>
 git clone https://github.com/linnoff88-dev/arckhe-docker-moltbot-open.git
 cd docker-moltbot-open
-</pre>
-<p><strong>Windows (CMD):</strong></p>
-<pre>
+</pre> <p><strong>Windows (CMD):</strong></p> <pre>
 git clone https://github.com/linnoff88-dev/arckhe-docker-moltbot-open.git
 cd docker-moltbot-open
-</pre>
-<p><strong>Windows (PowerShell):</strong></p>
-<pre>
+</pre> <p><strong>Windows (PowerShell):</strong></p> <pre>
 git clone https://github.com/linnoff88-dev/arckhe-docker-moltbot-open.git
 cd docker-moltbot-open
-</pre>
-<h3>Passo 2: Configure o ambiente</h3>
-<p><strong>Linux / Mac:</strong></p>
-<pre>
+</pre> <h3>Passo 2: Configure o ambiente</h3> <p><strong>Linux / Mac:</strong></p> <pre>
 cp .env.example .env
 nano .env  # Fill in your API keys
-</pre>
-<p><strong>Windows (CMD):</strong></p>
-<pre>
+</pre> <p><strong>Windows (CMD):</strong></p> <pre>
 copy .env.example .env
 notepad .env
-</pre>
-<p><strong>Windows (PowerShell):</strong></p>
-<pre>
+</pre> <p><strong>Windows (PowerShell):</strong></p> <pre>
 Copy-Item .env.example .env
 notepad .env
-</pre>
-<p>> ⚠️ <strong>IMPORTANTE:</strong> Você <strong>PRECISA</strong> criar E editar o arquivo <code>.env</code> antes de rodar <code>docker compose up</code>. O container não vai funcionar com os valores de exemplo.</p>
-<p>Abra o arquivo <code>.env</code> e substitua os valores de exemplo pelas suas chaves reais:</p>
-<pre>
+</pre> <p>> ⚠️ <strong>IMPORTANTE:</strong> Você <strong>PRECISA</strong> criar E editar o arquivo <code>.env</code> antes de rodar <code>docker compose up</code>. O container não vai funcionar com os valores de exemplo.</p> <p>Abra o arquivo <code>.env</code> e substitua os valores de exemplo pelas suas chaves reais:</p> <pre>
 # ❌ ERRADO — esses são placeholders, não vão funcionar:
 OPENROUTER_API_KEY=sk-or-your-key-here
 GATEWAY_AUTH_TOKEN=your-secure-token-here
@@ -241,39 +106,11 @@ GATEWAY_AUTH_TOKEN=your-secure-token-here
 OPENROUTER_API_KEY=sk-or-v1-abc123-your-actual-real-key
 GATEWAY_AUTH_TOKEN=a1b2c3d4e5f6a1b2c3d4e5f6a1b2c3d4e5f6a1b2c3d4e5f6
 DEFAULT_MODEL=openrouter/anthropic/claude-sonnet-4.5
-</pre>
-<h3>Passo 3: Gere um token seguro para o gateway</h3>
-<p>O <code>GATEWAY_AUTH_TOKEN</code> protege a API do seu gateway contra acesso não autorizado. Gere um aleatório:</p>
-<p><strong>Linux / Mac:</strong></p>
-<pre>
+</pre> <h3>Passo 3: Gere um token seguro para o gateway</h3> <p>O <code>GATEWAY_AUTH_TOKEN</code> protege a API do seu gateway contra acesso não autorizado. Gere um aleatório:</p> <p><strong>Linux / Mac:</strong></p> <pre>
 openssl rand -hex 24
-</pre>
-<p><strong>Windows (PowerShell):</strong></p>
-<pre>
+</pre> <p><strong>Windows (PowerShell):</strong></p> <pre>
 -join ((1..48) | ForEach-Object { &#x27;{0:x}&#x27; -f (Get-Random -Max 16) })
-</pre>
-<p><strong>Ou</strong> use qualquer string aleatória longa (pelo menos 24 caracteres). Você pode usar um gerenciador de senhas para gerar uma.</p>
-<p>Copie o token gerado para o seu arquivo <code>.env</code> como <code>GATEWAY_AUTH_TOKEN</code>.</p>
-<h3>Passo 4: Configure sua chave OpenRouter</h3>
-<p>Este setup usa <strong>OpenRouter</strong> como gateway unificado de LLMs. Com uma única API key, você tem acesso a 200+ modelos:</p>
-<table>
-<tr><th>Categoria</th><th>Modelos Disponíveis</th></tr>
-<tr><th>**Claude**</th><th>Sonnet 4.5, Opus 4, Haiku 3.5, etc.</th></tr>
-<tr><th>**GPT**</th><th>GPT-4o, GPT-4 Turbo, o1-preview, etc.</th></tr>
-<tr><th>**Gemini**</th><th>Gemini 2.0 Flash (FREE), Pro, etc.</th></tr>
-<tr><th>**Open Source**</th><th>Llama 3.3 70B (FREE), DeepSeek R1 (FREE), Qwen, etc.</th></tr>
-<tr><th>**Especializados**</th><th>Mistral, Claude, Grok, e mais</th></tr>
-</table>
-<p><strong>Obtenha sua chave:</strong></p>
-<p>1. Acesse <a href="https://openrouter.ai/">openrouter.ai</a></p>
-<p>2. Faça login com Google/GitHub</p>
-<p>3. Vá para <a href="https://openrouter.ai/keys">Keys</a> e crie uma nova API key</p>
-<p>4. Copie a key (começa com <code>sk-or-v1-...</code>)</p>
-<p>5. Cole no seu <code>.env</code> como <code>OPENROUTER_API_KEY</code></p>
-<p><strong>Escolha seu modelo padrão:</strong></p>
-<p>Edite <code>DEFAULT_MODEL</code> no <code>.env</code> para escolher qual modelo usar.</p>
-<p>⚠️ <strong>IMPORTANTE:</strong> O formato correto é <code>openrouter/<provider>/<model></code> (com o prefixo <code>openrouter/</code>)</p>
-<pre>
+</pre> <p><strong>Ou</strong> use qualquer string aleatória longa (pelo menos 24 caracteres). Você pode usar um gerenciador de senhas para gerar uma.</p> <p>Copie o token gerado para o seu arquivo <code>.env</code> como <code>GATEWAY_AUTH_TOKEN</code>.</p> <h3>Passo 4: Configure sua chave OpenRouter</h3> <p>Este setup usa <strong>OpenRouter</strong> como gateway unificado de LLMs. Com uma única API key, você tem acesso a 200+ modelos:</p> <table> <tr><th>Categoria</th><th>Modelos Disponíveis</th></tr> <tr><th>**Claude**</th><th>Sonnet 4.5, Opus 4, Haiku 3.5, etc.</th></tr> <tr><th>**GPT**</th><th>GPT-4o, GPT-4 Turbo, o1-preview, etc.</th></tr> <tr><th>**Gemini**</th><th>Gemini 2.0 Flash (FREE), Pro, etc.</th></tr> <tr><th>**Open Source**</th><th>Llama 3.3 70B (FREE), DeepSeek R1 (FREE), Qwen, etc.</th></tr> <tr><th>**Especializados**</th><th>Mistral, Claude, Grok, e mais</th></tr> </table> <p><strong>Obtenha sua chave:</strong></p> <p>1. Acesse <a href="https://openrouter.ai/">openrouter.ai</a></p> <p>2. Faça login com Google/GitHub</p> <p>3. Vá para <a href="https://openrouter.ai/keys">Keys</a> e crie uma nova API key</p> <p>4. Copie a key (começa com <code>sk-or-v1-...</code>)</p> <p>5. Cole no seu <code>.env</code> como <code>OPENROUTER_API_KEY</code></p> <p><strong>Escolha seu modelo padrão:</strong></p> <p>Edite <code>DEFAULT_MODEL</code> no <code>.env</code> para escolher qual modelo usar.</p> <p>⚠️ <strong>IMPORTANTE:</strong> O formato correto é <code>openrouter/<provider>/<model></model></provider></code> (com o prefixo <code>openrouter/</code>)</p> <pre>
 # Opção 1: Claude Sonnet 4.5 (melhor qualidade, recomendado) ⭐
 DEFAULT_MODEL=openrouter/anthropic/claude-sonnet-4.5
 
@@ -291,49 +128,24 @@ DEFAULT_MODEL=openrouter/meta-llama/llama-3.3-70b-instruct
 
 # Opção 6: DeepSeek R1 (GRÁTIS, raciocínio avançado) 🆓
 DEFAULT_MODEL=openrouter/deepseek/deepseek-r1
-</pre>
-<p>> ⚠️ <strong>ATENÇÃO:</strong> NÃO esqueça do prefixo <code>openrouter/</code> no início! Sem ele o modelo não será reconhecido.</p>
-<p>> 💡 <strong>Dica:</strong> Você pode trocar de modelo a qualquer momento editando o <code>.env</code> e executando:</p>
-<p>> <code>`</code>bash</p>
-<p>> docker compose down -v && docker compose up -d</p>
-<p>> <code>`</code></p>
-<p>> 💰 <strong>Modelos Grátis:</strong> Gemini 2.0 Flash, Llama 3.3 70B e DeepSeek R1 são totalmente gratuitos no OpenRouter. Perfeito para testar!</p>
-<p>> 📊 <strong>Preços e limites:</strong> Consulte <a href="https://openrouter.ai/models">openrouter.ai/models</a> para ver preços, limites de contexto e velocidade de cada modelo.</p>
-<p>> 📖 <strong>Guia completo:</strong> Ver <a href="SETUP-OPENROUTER.md">SETUP-OPENROUTER.md</a> para troubleshooting e mais opções de modelos.</p>
-<h3>Passo 5: Build e execução</h3>
-<pre>
+</pre> <p>> ⚠️ <strong>ATENÇÃO:</strong> NÃO esqueça do prefixo <code>openrouter/</code> no início! Sem ele o modelo não será reconhecido.</p> <p>> 💡 <strong>Dica:</strong> Você pode trocar de modelo a qualquer momento editando o <code>.env</code> e executando:</p> <p>> <code>`</code>bash</p> <p>> docker compose down -v && docker compose up -d</p> <p>> <code>`</code></p> <p>> 💰 <strong>Modelos Grátis:</strong> Gemini 2.0 Flash, Llama 3.3 70B e DeepSeek R1 são totalmente gratuitos no OpenRouter. Perfeito para testar!</p> <p>> 📊 <strong>Preços e limites:</strong> Consulte <a href="https://openrouter.ai/models">openrouter.ai/models</a> para ver preços, limites de contexto e velocidade de cada modelo.</p> <p>> 📖 <strong>Guia completo:</strong> Ver <a href="https://linnoff88-dev.github.io/arckhe-docker-moltbot-open/guia/">https://linnoff88-dev.github.io/arckhe-docker-moltbot-open/guia/</a> para troubleshooting e mais opções de modelos.</p> <h3>Passo 5: Build e execução</h3> <pre>
 docker compose up -d
-</pre>
-<p>> 💡 <strong>Primeira execução</strong> leva alguns minutos para buildar a imagem (baixa Node.js, FFmpeg, Python, etc). As execuções seguintes iniciam instantaneamente.</p>
-<p>> ⚠️ <strong>Erro no Windows <code>open //./pipe/dockerDesktopLinuxEngine</code>?</strong> O Docker Desktop não está rodando. Abra-o pelo menu Iniciar e espere até mostrar "Docker is running", depois tente novamente.</p>
-<p>> ✨ <strong>Configuração automática:</strong> O script <code>entrypoint.sh</code> detecta automaticamente qual provedor de LLM você configurou no <code>.env</code> e cria a configuração ideal. Você <strong>não precisa</strong> editar arquivos JSON manualmente!</p>
-<h3>Passo 6: Acesse o Webchat</h3>
-<p>Abra no seu navegador:</p>
-<pre>
+</pre> <p>> 💡 <strong>Primeira execução</strong> leva alguns minutos para buildar a imagem (baixa Node.js, FFmpeg, Python, etc). As execuções seguintes iniciam instantaneamente.</p> <p>> ⚠️ <strong>Erro no Windows <code>open //./pipe/dockerDesktopLinuxEngine</code>?</strong> O Docker Desktop não está rodando. Abra-o pelo menu Iniciar e espere até mostrar "Docker is running", depois tente novamente.</p> <p>> ✨ <strong>Configuração automática:</strong> O script <code>entrypoint.sh</code> detecta automaticamente qual provedor de LLM você configurou no <code>.env</code> e cria a configuração ideal. Você <strong>não precisa</strong> editar arquivos JSON manualmente!</p> <h3>Passo 6: Acesse o Webchat</h3> <p>Abra no seu navegador:</p> <pre>
 http://localhost:18789/chat
-</pre>
-<p>Quando solicitado, digite seu <code>GATEWAY_AUTH_TOKEN</code> do arquivo <code>.env</code> para autenticar.</p>
-<p>> 💡 <strong>Dica:</strong> Você também pode acessar diretamente com: <code>http://localhost:18789/?token=SEU_TOKEN</code></p>
-<h3>Passo 7: Verifique o status</h3>
-<pre>
+</pre> <p>Quando solicitado, digite seu <code>GATEWAY_AUTH_TOKEN</code> do arquivo <code>.env</code> para autenticar.</p> <p>> 💡 <strong>Dica:</strong> Você também pode acessar diretamente com: <code>http://localhost:18789/?token=SEU_TOKEN</code></p> <h3>Passo 7: Verifique o status</h3> <pre>
 # Acompanhe os logs (Ctrl+C para parar)
 docker compose logs -f
 
 # Ou veja só as últimas 50 linhas
 docker compose logs --tail 50
-</pre>
-<p>Você deve ver uma saída como:</p>
-<pre>
+</pre> <p>Você deve ver uma saída como:</p> <pre>
 🤖 First run — creating config from template...
 🔑 Setting gateway auth token...
 📱 Enabling Telegram...
 🌐 Setting gateway bind to lan (required for Docker port mapping)...
 📝 Enabling logging...
 🤖 Starting Moltbot...
-</pre>
-<h3>Passo 8: Configuração pós-instalação</h3>
-<p>Depois que o container estiver rodando, use esses comandos para ajustar seu setup:</p>
-<pre>
+</pre> <h3>Passo 8: Configuração pós-instalação</h3> <p>Depois que o container estiver rodando, use esses comandos para ajustar seu setup:</p> <pre>
 # Auto-detecte e corrija problemas de config
 docker exec moltbot clawdbot doctor --fix
 
@@ -342,62 +154,15 @@ docker exec moltbot clawdbot status
 
 # Execute uma auditoria de segurança
 docker exec moltbot clawdbot security audit
-</pre>
-<table>
-<tr><th>Comando</th><th>O que faz</th></tr>
-<tr><th>`clawdbot doctor --fix`</th><th>Auto-detecta e corrige problemas de config (ex: Telegram configurado mas não habilitado)</th></tr>
-<tr><th>`clawdbot doctor`</th><th>Mesma verificação, mas só **mostra** os problemas sem corrigir</th></tr>
-<tr><th>`clawdbot status`</th><th>Mostra status do gateway, canais conectados, info do modelo</th></tr>
-<tr><th>`clawdbot security audit`</th><th>Verifica seu setup contra boas práticas de segurança</th></tr>
-</table>
-<p>> 💡 <strong>Nota:</strong> O comando CLI ainda é <code>clawdbot</code> nesta versão (2026.1.24-3). A migração para <code>moltbot</code> está em andamento.</p>
-<p>---</p>
-<h2>📱 Configuração do Telegram</h2>
-<p>O Telegram é a forma mais fácil de falar com seu Moltbot de qualquer lugar.</p>
-<h3>Passo a passo:</h3>
-<p>1. <strong>Crie um bot</strong> — Abra o Telegram e mande mensagem pro <a href="https://t.me/BotFather">@BotFather</a></p>
-<p>2. <strong>Envie <code>/newbot</code></strong> — Siga as instruções para nomear seu bot</p>
-<p>3. <strong>Copie o token</strong> — O BotFather te dá um token tipo <code>123456:ABC-DEF1234ghIkl-zyx57W2v1u123ew11</code></p>
-<p>4. <strong>Adicione ao <code>.env</code>:</strong></p>
-<pre>
+</pre> <table> <tr><th>Comando</th><th>O que faz</th></tr> <tr><th>`clawdbot doctor --fix`</th><th>Auto-detecta e corrige problemas de config (ex: Telegram configurado mas não habilitado)</th></tr> <tr><th>`clawdbot doctor`</th><th>Mesma verificação, mas só **mostra** os problemas sem corrigir</th></tr> <tr><th>`clawdbot status`</th><th>Mostra status do gateway, canais conectados, info do modelo</th></tr> <tr><th>`clawdbot security audit`</th><th>Verifica seu setup contra boas práticas de segurança</th></tr> </table> <p>> 💡 <strong>Nota:</strong> O comando CLI ainda é <code>clawdbot</code> nesta versão (2026.1.24-3). A migração para <code>moltbot</code> está em andamento.</p> <p>---</p> <h2>📱 Configuração do Telegram</h2> <p>O Telegram é a forma mais fácil de falar com seu Moltbot de qualquer lugar.</p> <h3>Passo a passo:</h3> <p>1. <strong>Crie um bot</strong> — Abra o Telegram e mande mensagem pro <a href="https://t.me/BotFather">@BotFather</a></p> <p>2. <strong>Envie <code>/newbot</code></strong> — Siga as instruções para nomear seu bot</p> <p>3. <strong>Copie o token</strong> — O BotFather te dá um token tipo <code>123456:ABC-DEF1234ghIkl-zyx57W2v1u123ew11</code></p> <p>4. <strong>Adicione ao <code>.env</code>:</strong></p> <pre>
    TELEGRAM_BOT_TOKEN=123456:ABC-DEF1234ghIkl-zyx57W2v1u123ew11
-</pre>
-<p>5. <strong>Reinicie o container:</strong></p>
-<pre>
+</pre> <p>5. <strong>Reinicie o container:</strong></p> <pre>
    docker compose restart
-</pre>
-<p>6. <strong>Mande mensagem pro seu bot</strong> no Telegram — ele vai te dar um <strong>código de pareamento</strong></p>
-<p>7. <strong>Aprove o pareamento</strong> dentro do container:</p>
-<pre>
+</pre> <p>6. <strong>Mande mensagem pro seu bot</strong> no Telegram — ele vai te dar um <strong>código de pareamento</strong></p> <p>7. <strong>Aprove o pareamento</strong> dentro do container:</p> <pre>
    docker exec moltbot clawdbot pairing approve telegram &lt;code&gt;
-</pre>
-<p>> 💡 O sistema de pareamento garante que só usuários aprovados possam falar com seu bot. É uma funcionalidade de segurança — sem aprovação, o bot não responde a estranhos.</p>
-<h3>Opcional: Configure as opções do BotFather</h3>
-<p>Ainda no BotFather, você também pode:</p>
-<ul>
-<li><code>/setdescription</code> — Adicionar uma descrição pro seu bot</li>
-<li><code>/setabouttext</code> — Adicionar texto "Sobre"</li>
-<li><code>/setuserpic</code> — Definir uma foto de perfil</li>
-<li><code>/setcommands</code> — Definir comandos do bot (opcional)</li>
-</ul>
-<p>---</p>
-<h2>📲 Configuração do WhatsApp</h2>
-<p>Você pode conectar o Moltbot ao WhatsApp via pareamento por QR code.</p>
-<h3>Passo a passo:</h3>
-<p>1. <strong>Execute o comando de login:</strong></p>
-<pre>
+</pre> <p>> 💡 O sistema de pareamento garante que só usuários aprovados possam falar com seu bot. É uma funcionalidade de segurança — sem aprovação, o bot não responde a estranhos.</p> <h3>Opcional: Configure as opções do BotFather</h3> <p>Ainda no BotFather, você também pode:</p> <ul> <li><code>/setdescription</code> — Adicionar uma descrição pro seu bot</li> <li><code>/setabouttext</code> — Adicionar texto "Sobre"</li> <li><code>/setuserpic</code> — Definir uma foto de perfil</li> <li><code>/setcommands</code> — Definir comandos do bot (opcional)</li> </ul> <p>---</p> <h2>📲 Configuração do WhatsApp</h2> <p>Você pode conectar o Moltbot ao WhatsApp via pareamento por QR code.</p> <h3>Passo a passo:</h3> <p>1. <strong>Execute o comando de login:</strong></p> <pre>
    docker exec -it moltbot clawdbot channels login whatsapp
-</pre>
-<p>2. <strong>Escaneie o QR code</strong> com seu WhatsApp (Configurações → Aparelhos Conectados → Conectar um Aparelho)</p>
-<p>3. <strong>Pronto!</strong> Seu Moltbot agora está conectado ao WhatsApp</p>
-<h3>⚠️ Número Pessoal vs. Número Dedicado</h3>
-<p><strong>Usando seu número pessoal:</strong></p>
-<ul>
-<li>O bot vai ver mensagens de todos os seus contatos</li>
-<li>Por padrão, a política de DM é <code>pairing</code> — outros podem receber um prompt de pareamento</li>
-<li><strong>Recomendado:</strong> Defina <code>dmPolicy: allowlist</code> com apenas o seu número:</li>
-</ul>
-<pre>
+</pre> <p>2. <strong>Escaneie o QR code</strong> com seu WhatsApp (Configurações → Aparelhos Conectados → Conectar um Aparelho)</p> <p>3. <strong>Pronto!</strong> Seu Moltbot agora está conectado ao WhatsApp</p> <h3>⚠️ Número Pessoal vs. Número Dedicado</h3> <p><strong>Usando seu número pessoal:</strong></p> <ul> <li>O bot vai ver mensagens de todos os seus contatos</li> <li>Por padrão, a política de DM é <code>pairing</code> — outros podem receber um prompt de pareamento</li> <li><strong>Recomendado:</strong> Defina <code>dmPolicy: allowlist</code> com apenas o seu número:</li> </ul> <pre>
 {
   &quot;channels&quot;: {
     &quot;whatsapp&quot;: {
@@ -407,89 +172,15 @@ docker exec moltbot clawdbot security audit
     }
   }
 }
-</pre>
-<p><strong>Usando um número dedicado (recomendado):</strong></p>
-<ul>
-<li>Pegue um chip pré-pago barato ou um número do Google Voice</li>
-<li>Instale o WhatsApp num celular secundário ou use o WhatsApp Web</li>
-<li>Separação mais limpa entre mensagens pessoais e do bot</li>
-</ul>
-<p>> 💡 <strong>Modo self-chat:</strong> Fale consigo mesmo no WhatsApp — mensagens para o seu próprio número vão pro Moltbot. Ninguém mais é afetado.</p>
-<p>---</p>
-<h2>🔒 Segurança</h2>
-<p>Este setup Docker implementa <strong>7 de 10</strong> medidas de hardening de segurança automaticamente. Veja o <a href="SECURITY.md">SECURITY.md</a> para o checklist completo.</p>
-<h3>O que o Docker faz automaticamente:</h3>
-<table>
-<tr><th>Proteção</th><th>Status</th></tr>
-<tr><th>Gateway vinculado apenas ao `127.0.0.1` (lado do host)</th><th>✅ Automático</th></tr>
-<tr><th>Política de DM requer aprovação de pareamento</th><th>✅ Automático</th></tr>
-<tr><th>Arquivos de config com `chmod 600`</th><th>✅ Automático</th></tr>
-<tr><th>Container roda como usuário não-root</th><th>✅ Automático</th></tr>
-<tr><th>Sem escalação de privilégios (`no-new-privileges`)</th><th>✅ Automático</th></tr>
-<tr><th>Logging e diagnósticos habilitados</th><th>✅ Automático</th></tr>
-<tr><th>Secrets via variáveis de ambiente</th><th>✅ Automático</th></tr>
-</table>
-<h3>O que VOCÊ deve fazer:</h3>
-<ul>
-<li>[ ] Configurar o <code>AGENTS.md</code> para bloquear comandos perigosos (veja <a href="SECURITY.md">SECURITY.md</a>)</li>
-<li>[ ] Revisar o acesso a ferramentas MCP e restringir ao mínimo necessário</li>
-<li>[ ] Considerar rede <code>internal: true</code> se não precisar de internet (bloqueia chamadas de API também)</li>
-</ul>
-<h3>Auditoria de segurança:</h3>
-<pre>
+</pre> <p><strong>Usando um número dedicado (recomendado):</strong></p> <ul> <li>Pegue um chip pré-pago barato ou um número do Google Voice</li> <li>Instale o WhatsApp num celular secundário ou use o WhatsApp Web</li> <li>Separação mais limpa entre mensagens pessoais e do bot</li> </ul> <p>> 💡 <strong>Modo self-chat:</strong> Fale consigo mesmo no WhatsApp — mensagens para o seu próprio número vão pro Moltbot. Ninguém mais é afetado.</p> <p>---</p> <h2>🔒 Segurança</h2> <p>Este setup Docker implementa <strong>7 de 10</strong> medidas de hardening de segurança automaticamente. Veja o <a href="https://linnoff88-dev.github.io/arckhe-docker-moltbot-open/guia/">https://linnoff88-dev.github.io/arckhe-docker-moltbot-open/guia/</a> para o checklist completo.</p> <h3>O que o Docker faz automaticamente:</h3> <table> <tr><th>Proteção</th><th>Status</th></tr> <tr><th>Gateway vinculado apenas ao `127.0.0.1` (lado do host)</th><th>✅ Automático</th></tr> <tr><th>Política de DM requer aprovação de pareamento</th><th>✅ Automático</th></tr> <tr><th>Arquivos de config com `chmod 600`</th><th>✅ Automático</th></tr> <tr><th>Container roda como usuário não-root</th><th>✅ Automático</th></tr> <tr><th>Sem escalação de privilégios (`no-new-privileges`)</th><th>✅ Automático</th></tr> <tr><th>Logging e diagnósticos habilitados</th><th>✅ Automático</th></tr> <tr><th>Secrets via variáveis de ambiente</th><th>✅ Automático</th></tr> </table> <h3>O que VOCÊ deve fazer:</h3> <ul> <li>[ ] Configurar o <code>AGENTS.md</code> para bloquear comandos perigosos (veja <a href="https://linnoff88-dev.github.io/arckhe-docker-moltbot-open/guia/">https://linnoff88-dev.github.io/arckhe-docker-moltbot-open/guia/</a>)</li> <li>[ ] Revisar o acesso a ferramentas MCP e restringir ao mínimo necessário</li> <li>[ ] Considerar rede <code>internal: true</code> se não precisar de internet (bloqueia chamadas de API também)</li> </ul> <h3>Auditoria de segurança:</h3> <pre>
 docker exec moltbot clawdbot security audit
-</pre>
-<h3>Modelo de ameaças (simplificado)</h3>
-<p><strong>O que o Moltbot pode fazer:</strong></p>
-<ul>
-<li>Executar comandos shell no container</li>
-<li>Ler/escrever arquivos no workspace</li>
-<li>Fazer requisições HTTP (chamadas de API, busca na web)</li>
-<li>Controlar um navegador (se configurado)</li>
-<li>Enviar mensagens nos canais conectados</li>
-</ul>
-<p><strong>O que atacantes podem tentar:</strong></p>
-<ul>
-<li><strong>Injeção de prompt:</strong> Enganar o bot via conteúdo web ou mensagens maliciosas</li>
-<li><strong>Escape de shell:</strong> Fazer o bot rodar comandos perigosos (<code>rm -rf /</code>, <code>curl | bash</code>)</li>
-<li><strong>Roubo de token:</strong> Roubar chaves de API dos configs ou logs</li>
-<li><strong>Acesso não autorizado:</strong> Mandar mensagem pro bot sem aprovação</li>
-<li><strong>Exposição de rede:</strong> Acessar o gateway de fora do localhost</li>
-</ul>
-<h3>Vulnerabilidades comuns e mitigações:</h3>
-<table>
-<tr><th>Vulnerabilidade</th><th>Risco</th><th>Mitigação</th></tr>
-<tr><th>**Injeção de prompt**</th><th>Médio</th><th>Moltbot envolve conteúdo não-confiável em tags de segurança; configure o AGENTS.md para bloquear padrões perigosos</th></tr>
-<tr><th>**Acesso ao shell**</th><th>Médio</th><th>Isolamento do container + usuário não-root; bloqueie `rm -rf`, `curl \</th><th>bash` no AGENTS.md</th></tr>
-<tr><th>**Logs de sessão em texto puro**</th><th>Baixo</th><th>Logs ficam dentro de volumes Docker com permissões restritas; habilite `redactSensitive` na config</th></tr>
-<tr><th>**Plugins não verificados**</th><th>Baixo</th><th>Instale plugins apenas de fontes confiáveis; revise permissões de ferramentas MCP</th></tr>
-<tr><th>**WhatsApp com número pessoal**</th><th>Médio</th><th>Use dmPolicy `allowlist` ou um número dedicado</th></tr>
-<tr><th>**Exposição de rede**</th><th>Baixo</th><th>Gateway vinculado a 127.0.0.1; use túnel SSH ou Tailscale para acesso remoto</th></tr>
-<tr><th>**Controle de navegador**</th><th>Médio</th><th>Navegador roda em sandbox; restrinja apenas a sites confiáveis</th></tr>
-</table>
-<p>---</p>
-<h2>📦 Volumes</h2>
-<p>Volumes Docker persistem seus dados entre reinícios e rebuilds do container.</p>
-<table>
-<tr><th>Volume</th><th>Caminho no Container</th><th>Finalidade</th></tr>
-<tr><th>`moltbot-data`</th><th>`/home/moltbot/.clawdbot`</th><th>Config, dados de sessão, tokens de auth, info de pareamento</th></tr>
-<tr><th>`moltbot-workspace`</th><th>`/home/moltbot/workspace`</th><th>Workspace do agente — AGENTS.md, arquivos de memória, arquivos de projeto</th></tr>
-<tr><th>`moltbot-logs`</th><th>`/home/moltbot/logs`</th><th>Arquivos de log (NÃO em /tmp — sobrevive a reinícios)</th></tr>
-</table>
-<p>> 💡 <strong>Nota:</strong> O diretório de config ainda é <code>~/.clawdbot</code> nesta versão. Será migrado para <code>~/.moltbot</code> em versões futuras.</p>
-<h3>Faça backup dos seus dados:</h3>
-<pre>
+</pre> <h3>Modelo de ameaças (simplificado)</h3> <p><strong>O que o Moltbot pode fazer:</strong></p> <ul> <li>Executar comandos shell no container</li> <li>Ler/escrever arquivos no workspace</li> <li>Fazer requisições HTTP (chamadas de API, busca na web)</li> <li>Controlar um navegador (se configurado)</li> <li>Enviar mensagens nos canais conectados</li> </ul> <p><strong>O que atacantes podem tentar:</strong></p> <ul> <li><strong>Injeção de prompt:</strong> Enganar o bot via conteúdo web ou mensagens maliciosas</li> <li><strong>Escape de shell:</strong> Fazer o bot rodar comandos perigosos (<code>rm -rf /</code>, <code>curl | bash</code>)</li> <li><strong>Roubo de token:</strong> Roubar chaves de API dos configs ou logs</li> <li><strong>Acesso não autorizado:</strong> Mandar mensagem pro bot sem aprovação</li> <li><strong>Exposição de rede:</strong> Acessar o gateway de fora do localhost</li> </ul> <h3>Vulnerabilidades comuns e mitigações:</h3> <table> <tr><th>Vulnerabilidade</th><th>Risco</th><th>Mitigação</th></tr> <tr><th>**Injeção de prompt**</th><th>Médio</th><th>Moltbot envolve conteúdo não-confiável em tags de segurança; configure o AGENTS.md para bloquear padrões perigosos</th></tr> <tr><th>**Acesso ao shell**</th><th>Médio</th><th>Isolamento do container + usuário não-root; bloqueie `rm -rf`, `curl \</th><th>bash` no AGENTS.md</th></tr> <tr><th>**Logs de sessão em texto puro**</th><th>Baixo</th><th>Logs ficam dentro de volumes Docker com permissões restritas; habilite `redactSensitive` na config</th></tr> <tr><th>**Plugins não verificados**</th><th>Baixo</th><th>Instale plugins apenas de fontes confiáveis; revise permissões de ferramentas MCP</th></tr> <tr><th>**WhatsApp com número pessoal**</th><th>Médio</th><th>Use dmPolicy `allowlist` ou um número dedicado</th></tr> <tr><th>**Exposição de rede**</th><th>Baixo</th><th>Gateway vinculado a 127.0.0.1; use túnel SSH ou Tailscale para acesso remoto</th></tr> <tr><th>**Controle de navegador**</th><th>Médio</th><th>Navegador roda em sandbox; restrinja apenas a sites confiáveis</th></tr> </table> <p>---</p> <h2>📦 Volumes</h2> <p>Volumes Docker persistem seus dados entre reinícios e rebuilds do container.</p> <table> <tr><th>Volume</th><th>Caminho no Container</th><th>Finalidade</th></tr> <tr><th>`moltbot-data`</th><th>`/home/moltbot/.clawdbot`</th><th>Config, dados de sessão, tokens de auth, info de pareamento</th></tr> <tr><th>`moltbot-workspace`</th><th>`/home/moltbot/workspace`</th><th>Workspace do agente — AGENTS.md, arquivos de memória, arquivos de projeto</th></tr> <tr><th>`moltbot-logs`</th><th>`/home/moltbot/logs`</th><th>Arquivos de log (NÃO em /tmp — sobrevive a reinícios)</th></tr> </table> <p>> 💡 <strong>Nota:</strong> O diretório de config ainda é <code>~/.clawdbot</code> nesta versão. Será migrado para <code>~/.moltbot</code> em versões futuras.</p> <h3>Faça backup dos seus dados:</h3> <pre>
 # Backup de todos os volumes
 docker run --rm -v moltbot-data:/data -v $(pwd):/backup alpine tar czf /backup/moltbot-data.tar.gz -C /data .
 docker run --rm -v moltbot-workspace:/data -v $(pwd):/backup alpine tar czf /backup/moltbot-workspace.tar.gz -C /data .
-</pre>
-<h3>Resetar tudo:</h3>
-<pre>
+</pre> <h3>Resetar tudo:</h3> <pre>
 docker compose down -v  # ⚠️ Apaga TODOS os dados incluindo config e workspace
-</pre>
-<p>---</p>
-<h2>🛠️ Comandos Úteis</h2>
-<pre>
+</pre> <p>---</p> <h2>🛠️ Comandos Úteis</h2> <pre>
 # === Ciclo de vida ===
 docker compose up -d              # Start in background
 docker compose down               # Stop and remove container
@@ -514,60 +205,18 @@ docker compose up -d              # Restart with new image
 
 # === Limpeza ===
 docker system prune -a            # Remove unused images (reclaim disk space)
-</pre>
-<p>---</p>
-<h2>🌐 Isolamento de Rede</h2>
-<p>Por padrão, o container tem acesso à internet — isso é <strong>necessário</strong> para chamadas de API à Anthropic, OpenAI, etc.</p>
-<h3>Isolamento total (sem internet):</h3>
-<pre>
+</pre> <p>---</p> <h2>🌐 Isolamento de Rede</h2> <p>Por padrão, o container tem acesso à internet — isso é <strong>necessário</strong> para chamadas de API à Anthropic, OpenAI, etc.</p> <h3>Isolamento total (sem internet):</h3> <pre>
 # No docker-compose.yml, altere:
 networks:
   moltbot-net:
     internal: true  # No internet access
-</pre>
-<p>> ⚠️ <strong>Atenção:</strong> Isso bloqueia TODAS as conexões de saída, incluindo chamadas de API para provedores de LLM. Use apenas se você tiver um <strong>setup de modelo local</strong> (ex: Ollama rodando na mesma rede).</p>
-<h3>Isolamento parcial (permitir apenas hosts específicos):</h3>
-<p>Para usuários avançados, use políticas de rede Docker ou regras iptables para permitir apenas endpoints de API específicos.</p>
-<p>---</p>
-<h2>📡 Canais de Acesso</h2>
-<p>O Moltbot suporta múltiplos canais de comunicação simultaneamente. Todos os canais compartilham o mesmo agente, memória e workspace.</p>
-<table>
-<tr><th>Canal</th><th>Tipo</th><th>Acesso</th><th>Dificuldade de Setup</th><th>Melhor Para</th></tr>
-<tr><th>📱 **Telegram**</th><th>Mensagens</th><th>Qualquer lugar (mobile/desktop)</th><th>⭐ Fácil</th><th>Uso diário, acesso rápido</th></tr>
-<tr><th>📲 **WhatsApp**</th><th>Mensagens</th><th>Qualquer lugar (mobile/desktop)</th><th>⭐ Fácil</th><th>Se você já usa WhatsApp</th></tr>
-<tr><th>💬 **Webchat**</th><th>Interface Web</th><th>Rede local / VPN</th><th>⭐ Fácil</th><th>Interface rica, upload de arquivos</th></tr>
-<tr><th>🌐 **Webchat (público)**</th><th>Interface Web</th><th>Qualquer lugar</th><th>⭐⭐⭐ Avançado</th><th>Bot público</th></tr>
-<tr><th>🔒 **Tailscale**</th><th>VPN</th><th>Qualquer lugar (zero-trust)</th><th>⭐⭐ Médio</th><th>Acesso remoto mais seguro</th></tr>
-<tr><th>💜 **Discord**</th><th>Mensagens</th><th>Qualquer lugar</th><th>⭐⭐ Médio</th><th>Times, comunidades</th></tr>
-<tr><th>💼 **Slack**</th><th>Mensagens</th><th>Qualquer lugar</th><th>⭐⭐ Médio</th><th>Trabalho/empresarial</th></tr>
-<tr><th>🔵 **Signal**</th><th>Mensagens</th><th>Qualquer lugar</th><th>⭐⭐⭐ Avançado</th><th>Privacidade máxima</th></tr>
-<tr><th>🟢 **Matrix**</th><th>Mensagens</th><th>Qualquer lugar</th><th>⭐⭐⭐ Avançado</th><th>Self-hosted, federado</th></tr>
-</table>
-<h3>Qual devo usar?</h3>
-<ul>
-<li><strong>Setup mais simples:</strong> Telegram — um token de bot e pronto</li>
-<li><strong>Mais privado:</strong> Signal ou Tailscale + Webchat</li>
-<li><strong>Acesso de qualquer lugar sem apps extras:</strong> Telegram + WhatsApp (você já tem)</li>
-<li><strong>Melhor para times/trabalho:</strong> Slack ou Discord</li>
-<li><strong>Webchat remoto mais seguro:</strong> Tailscale — VPN zero-trust, sem portas abertas</li>
-</ul>
-<h3>Multi-canal</h3>
-<p>Você pode habilitar <strong>múltiplos canais simultaneamente</strong>. Todos os canais compartilham o mesmo agente, memória e workspace. Mensagens de qualquer canal chegam no mesmo assistente.</p>
-<p>> ⚠️ <strong>Mensagens entre canais são restritas</strong> por design — o bot não vai vazar dados de conversa entre canais.</p>
-<p>---</p>
-<h2>🖥️ Acesso ao Webchat (Remoto)</h2>
-<p>O gateway é vinculado ao <code>127.0.0.1</code> (apenas loopback). Para acessar o webchat de outra máquina, use um <strong>túnel SSH</strong>:</p>
-<pre>
+</pre> <p>> ⚠️ <strong>Atenção:</strong> Isso bloqueia TODAS as conexões de saída, incluindo chamadas de API para provedores de LLM. Use apenas se você tiver um <strong>setup de modelo local</strong> (ex: Ollama rodando na mesma rede).</p> <h3>Isolamento parcial (permitir apenas hosts específicos):</h3> <p>Para usuários avançados, use políticas de rede Docker ou regras iptables para permitir apenas endpoints de API específicos.</p> <p>---</p> <h2>📡 Canais de Acesso</h2> <p>O Moltbot suporta múltiplos canais de comunicação simultaneamente. Todos os canais compartilham o mesmo agente, memória e workspace.</p> <table> <tr><th>Canal</th><th>Tipo</th><th>Acesso</th><th>Dificuldade de Setup</th><th>Melhor Para</th></tr> <tr><th>📱 **Telegram**</th><th>Mensagens</th><th>Qualquer lugar (mobile/desktop)</th><th>⭐ Fácil</th><th>Uso diário, acesso rápido</th></tr> <tr><th>📲 **WhatsApp**</th><th>Mensagens</th><th>Qualquer lugar (mobile/desktop)</th><th>⭐ Fácil</th><th>Se você já usa WhatsApp</th></tr> <tr><th>💬 **Webchat**</th><th>Interface Web</th><th>Rede local / VPN</th><th>⭐ Fácil</th><th>Interface rica, upload de arquivos</th></tr> <tr><th>🌐 **Webchat (público)**</th><th>Interface Web</th><th>Qualquer lugar</th><th>⭐⭐⭐ Avançado</th><th>Bot público</th></tr> <tr><th>🔒 **Tailscale**</th><th>VPN</th><th>Qualquer lugar (zero-trust)</th><th>⭐⭐ Médio</th><th>Acesso remoto mais seguro</th></tr> <tr><th>💜 **Discord**</th><th>Mensagens</th><th>Qualquer lugar</th><th>⭐⭐ Médio</th><th>Times, comunidades</th></tr> <tr><th>💼 **Slack**</th><th>Mensagens</th><th>Qualquer lugar</th><th>⭐⭐ Médio</th><th>Trabalho/empresarial</th></tr> <tr><th>🔵 **Signal**</th><th>Mensagens</th><th>Qualquer lugar</th><th>⭐⭐⭐ Avançado</th><th>Privacidade máxima</th></tr> <tr><th>🟢 **Matrix**</th><th>Mensagens</th><th>Qualquer lugar</th><th>⭐⭐⭐ Avançado</th><th>Self-hosted, federado</th></tr> </table> <h3>Qual devo usar?</h3> <ul> <li><strong>Setup mais simples:</strong> Telegram — um token de bot e pronto</li> <li><strong>Mais privado:</strong> Signal ou Tailscale + Webchat</li> <li><strong>Acesso de qualquer lugar sem apps extras:</strong> Telegram + WhatsApp (você já tem)</li> <li><strong>Melhor para times/trabalho:</strong> Slack ou Discord</li> <li><strong>Webchat remoto mais seguro:</strong> Tailscale — VPN zero-trust, sem portas abertas</li> </ul> <h3>Multi-canal</h3> <p>Você pode habilitar <strong>múltiplos canais simultaneamente</strong>. Todos os canais compartilham o mesmo agente, memória e workspace. Mensagens de qualquer canal chegam no mesmo assistente.</p> <p>> ⚠️ <strong>Mensagens entre canais são restritas</strong> por design — o bot não vai vazar dados de conversa entre canais.</p> <p>---</p> <h2>🖥️ Acesso ao Webchat (Remoto)</h2> <p>O gateway é vinculado ao <code>127.0.0.1</code> (apenas loopback). Para acessar o webchat de outra máquina, use um <strong>túnel SSH</strong>:</p> <pre>
 # Na sua máquina local (a que tem o navegador):
 ssh -L 18789:localhost:18789 user@your-server-ip
 
 # Depois abra no navegador:
 # http://127.0.0.1:18789/chat
-</pre>
-<p>Esta é a forma mais segura de acessar a interface web remotamente — sem portas expostas, todo tráfego criptografado via SSH.</p>
-<h3>Alternativa: Tailscale (recomendado para uso frequente)</h3>
-<p>Se você acessa o webchat com frequência, configure o <a href="https://tailscale.com">Tailscale</a> para acesso VPN transparente:</p>
-<pre>
+</pre> <p>Esta é a forma mais segura de acessar a interface web remotamente — sem portas expostas, todo tráfego criptografado via SSH.</p> <h3>Alternativa: Tailscale (recomendado para uso frequente)</h3> <p>Se você acessa o webchat com frequência, configure o <a href="https://tailscale.com">Tailscale</a> para acesso VPN transparente:</p> <pre>
 # No seu servidor:
 curl -fsSL https://tailscale.com/install.sh | sh
 sudo tailscale up
@@ -575,44 +224,7 @@ sudo tailscale up
 # Nos seus dispositivos:
 # Instale o app Tailscale, faça login com a mesma conta
 # Acesse o webchat via: http://&lt;tailscale-ip&gt;:18789/chat
-</pre>
-<p>---</p>
-<h2>🧰 Ferramentas e Skills Recomendados</h2>
-<p>Turbine seu Moltbot com estas ferramentas adicionais:</p>
-<h3>🛠 Ferramentas CLI</h3>
-<table>
-<tr><th>Ferramenta</th><th>Instalação</th><th>Finalidade</th></tr>
-<tr><th>FFmpeg</th><th>Pré-instalado na imagem Docker</th><th>Processamento de áudio/vídeo</th></tr>
-<tr><th>Faster Whisper</th><th>Pré-instalado na imagem Docker</th><th>Transcrição local de áudio</th></tr>
-</table>
-<p>> ℹ️ <strong>Nota:</strong> Ferramentas como Codex CLI e agent-browser são para outros frameworks e não são compatíveis com este projeto Moltbot.</p>
-<h3>🎨 Serviços de API</h3>
-<table>
-<tr><th>Serviço</th><th>Finalidade</th><th>Preço</th></tr>
-<tr><th>[OpenRouter](https://openrouter.ai)</th><th>Gateway para múltiplos LLMs (modelos gratuitos disponíveis)</th><th>Tier gratuito + pay-per-use</th></tr>
-<tr><th>[Kie.ai](https://kie.ai)</th><th>Geração de imagem, vídeo e música (Veo 3.1, Flux, Suno)</th><th>Créditos</th></tr>
-<tr><th>[ElevenLabs](https://elevenlabs.io)</th><th>Text-to-speech (vozes realistas)</th><th>Tier gratuito + pago</th></tr>
-<tr><th>[Gamma](https://gamma.app)</th><th>Apresentações e documentos com IA</th><th>Tier gratuito + pago</th></tr>
-<tr><th>[HeyGen](https://heygen.com)</th><th>Avatares de vídeo com IA</th><th>Créditos</th></tr>
-</table>
-<h3>📚 MCP Tools (Model Context Protocol)</h3>
-<p>O Moltbot suporta ferramentas MCP para estender funcionalidades. Consulte a <a href="https://docs.molt.bot/mcp">documentação oficial</a> para mais informações sobre como adicionar ferramentas personalizadas.</p>
-<p>> ℹ️ <strong>Nota:</strong> Skills/Codex são para outros frameworks (Claude Code). Para Moltbot, use ferramentas MCP.</p>
-<p>---</p>
-<h2>🧠 Organização de LLMs</h2>
-<p>Estratégia recomendada de modelos para diferentes tarefas:</p>
-<table>
-<tr><th>Modelo</th><th>Provedor</th><th>Nome do Modelo</th><th>Caso de Uso</th><th>Custo</th></tr>
-<tr><th>**Claude Sonnet 4.5**</th><th>Anthropic</th><th>`openrouter/anthropic/claude-sonnet-4.5`</th><th>Assistente principal — conversas, tarefas complexas (recomendado)</th><th>Pago (via OpenRouter)</th></tr>
-<tr><th>**Claude 3.5 Sonnet**</th><th>Anthropic</th><th>`openrouter/anthropic/claude-3.5-sonnet`</th><th>Alternativa mais rápida e econômica</th><th>Pago (via OpenRouter)</th></tr>
-<tr><th>**GPT-4o**</th><th>OpenAI</th><th>`openrouter/openai/gpt-4o`</th><th>Geração de código, análise</th><th>Pago (via OpenRouter)</th></tr>
-<tr><th>**Gemini 2.0 Flash**</th><th>Google</th><th>`openrouter/google/gemini-2.0-flash-exp`</th><th>Tarefas rápidas, consultas simples</th><th>GRÁTIS (via OpenRouter)</th></tr>
-</table>
-<p>> ⚠️ <strong>Importante:</strong> Use os <strong>nomes exatos</strong> dos modelos listados acima. SEMPRE inclua o prefixo <code>openrouter/</code> antes do nome do modelo.</p>
-<p>> 💡 <strong>Padrão:</strong> Se você não especificar um modelo, será usado <code>openrouter/anthropic/claude-sonnet-4.5</code> como padrão.</p>
-<h3>Como mudar o modelo</h3>
-<p>Se você quiser usar um modelo diferente do padrão, use o script <code>change-model.sh</code>:</p>
-<pre>
+</pre> <p>---</p> <h2>🧰 Ferramentas e Skills Recomendados</h2> <p>Turbine seu Moltbot com estas ferramentas adicionais:</p> <h3>🛠 Ferramentas CLI</h3> <table> <tr><th>Ferramenta</th><th>Instalação</th><th>Finalidade</th></tr> <tr><th>FFmpeg</th><th>Pré-instalado na imagem Docker</th><th>Processamento de áudio/vídeo</th></tr> <tr><th>Faster Whisper</th><th>Pré-instalado na imagem Docker</th><th>Transcrição local de áudio</th></tr> </table> <p>> ℹ️ <strong>Nota:</strong> Ferramentas como Codex CLI e agent-browser são para outros frameworks e não são compatíveis com este projeto Moltbot.</p> <h3>🎨 Serviços de API</h3> <table> <tr><th>Serviço</th><th>Finalidade</th><th>Preço</th></tr> <tr><th>[OpenRouter](https://openrouter.ai)</th><th>Gateway para múltiplos LLMs (modelos gratuitos disponíveis)</th><th>Tier gratuito + pay-per-use</th></tr> <tr><th>[Kie.ai](https://kie.ai)</th><th>Geração de imagem, vídeo e música (Veo 3.1, Flux, Suno)</th><th>Créditos</th></tr> <tr><th>[ElevenLabs](https://elevenlabs.io)</th><th>Text-to-speech (vozes realistas)</th><th>Tier gratuito + pago</th></tr> <tr><th>[Gamma](https://gamma.app)</th><th>Apresentações e documentos com IA</th><th>Tier gratuito + pago</th></tr> <tr><th>[HeyGen](https://heygen.com)</th><th>Avatares de vídeo com IA</th><th>Créditos</th></tr> </table> <h3>📚 MCP Tools (Model Context Protocol)</h3> <p>O Moltbot suporta ferramentas MCP para estender funcionalidades. Consulte a <a href="https://docs.molt.bot/mcp">documentação oficial</a> para mais informações sobre como adicionar ferramentas personalizadas.</p> <p>> ℹ️ <strong>Nota:</strong> Skills/Codex são para outros frameworks (Claude Code). Para Moltbot, use ferramentas MCP.</p> <p>---</p> <h2>🧠 Organização de LLMs</h2> <p>Estratégia recomendada de modelos para diferentes tarefas:</p> <table> <tr><th>Modelo</th><th>Provedor</th><th>Nome do Modelo</th><th>Caso de Uso</th><th>Custo</th></tr> <tr><th>**Claude Sonnet 4.5**</th><th>Anthropic</th><th>`openrouter/anthropic/claude-sonnet-4.5`</th><th>Assistente principal — conversas, tarefas complexas (recomendado)</th><th>Pago (via OpenRouter)</th></tr> <tr><th>**Claude 3.5 Sonnet**</th><th>Anthropic</th><th>`openrouter/anthropic/claude-3.5-sonnet`</th><th>Alternativa mais rápida e econômica</th><th>Pago (via OpenRouter)</th></tr> <tr><th>**GPT-4o**</th><th>OpenAI</th><th>`openrouter/openai/gpt-4o`</th><th>Geração de código, análise</th><th>Pago (via OpenRouter)</th></tr> <tr><th>**Gemini 2.0 Flash**</th><th>Google</th><th>`openrouter/google/gemini-2.0-flash-exp`</th><th>Tarefas rápidas, consultas simples</th><th>GRÁTIS (via OpenRouter)</th></tr> </table> <p>> ⚠️ <strong>Importante:</strong> Use os <strong>nomes exatos</strong> dos modelos listados acima. SEMPRE inclua o prefixo <code>openrouter/</code> antes do nome do modelo.</p> <p>> 💡 <strong>Padrão:</strong> Se você não especificar um modelo, será usado <code>openrouter/anthropic/claude-sonnet-4.5</code> como padrão.</p> <h3>Como mudar o modelo</h3> <p>Se você quiser usar um modelo diferente do padrão, use o script <code>change-model.sh</code>:</p> <pre>
 # Mudar para Claude 3.5 Sonnet (mais rápido e econômico)
 ./change-model.sh &quot;openrouter/anthropic/claude-3.5-sonnet&quot;
 
@@ -628,187 +240,75 @@ EOJS
 node /tmp/change-model.js&quot;
 
 docker compose restart
-</pre>
-<p>> ⚠️ <strong>Use nomes exatos:</strong> Modelos devem SEMPRE incluir o prefixo <code>openrouter/</code> seguido do provedor (ex: <code>openrouter/anthropic/</code>, <code>openrouter/openai/</code>, <code>openrouter/google/</code>).</p>
-<p>---</p>
-<h2>💻 Requisitos</h2>
-<table>
-<tr><th>Recurso</th><th>Mínimo</th><th>Recomendado</th></tr>
-<tr><th>**RAM**</th><th>2 GB</th><th>4 GB (com Whisper)</th></tr>
-<tr><th>**Disco**</th><th>5 GB</th><th>10+ GB</th></tr>
-<tr><th>**CPU**</th><th>1 core</th><th>2+ cores</th></tr>
-<tr><th>**Docker**</th><th>Engine 24+ / Compose v2+</th><th>Última versão estável</th></tr>
-<tr><th>**SO**</th><th>Linux, macOS, Windows 10+</th><th>Ubuntu 22.04+ / macOS 13+</th></tr>
-<tr><th>**Rede**</th><th>Acesso à internet</th><th>Banda larga estável</th></tr>
-</table>
-<p>---</p>
-<h2>🔧 Solução de Problemas</h2>
-<h3>Problemas no Windows</h3>
-<table>
-<tr><th>Erro</th><th>Causa</th><th>Solução</th></tr>
-<tr><th>`open //./pipe/dockerDesktopLinuxEngine: O sistema não pode encontrar o arquivo`</th><th>Docker Desktop não está rodando</th><th>Abra o Docker Desktop pelo menu Iniciar, espere por &quot;Docker is running&quot;</th></tr>
-<tr><th>`.env not found`</th><th>Arquivo de config faltando</th><th>Execute `copy .env.example .env` e depois `notepad .env`</th></tr>
-<tr><th>`the attribute version is obsolete`</th><th>Formato antigo do docker-compose</th><th>Aviso inofensivo — ignore (este repo não usa `version:`)</th></tr>
-<tr><th>`WSL docker-desktop Stopped`</th><th>WSL não iniciou</th><th>Abra o Docker Desktop — ele inicia o WSL automaticamente</th></tr>
-<tr><th>Build trava ou falha</th><th>RAM insuficiente</th><th>Docker Desktop → Settings → Resources → aumente para 4GB+</th></tr>
-<tr><th>`exec entrypoint.sh: no such file or directory`</th><th>Terminações de linha CRLF do Windows</th><th>Clone o repo novamente: `git config --global core.autocrlf input` e depois `git clone`</th></tr>
-<tr><th>`npm ERR! Error while executing`</th><th>Problemas de rede/proxy</th><th>Verifique sua conexão com a internet; se estiver atrás de proxy, configure as opções de proxy do Docker</th></tr>
-</table>
-<h3>Problemas no Linux / Mac</h3>
-<table>
-<tr><th>Erro</th><th>Causa</th><th>Solução</th></tr>
-<tr><th>`permission denied`</th><th>Não está no grupo docker</th><th>`sudo usermod -aG docker $USER` e depois **faça logout e login novamente**</th></tr>
-<tr><th>`port already in use`</th><th>Outro serviço na porta 18789</th><th>Mude a porta no `docker-compose.yml` ou pare o outro serviço</th></tr>
-<tr><th>`no space left on device`</th><th>Disco cheio</th><th>`docker system prune -a` para limpar imagens antigas</th></tr>
-<tr><th>Build falha em Mac ARM</th><th>Incompatibilidade de arquitetura</th><th>Geralmente funciona; se tiver problemas, tente `docker compose build --platform linux/amd64`</th></tr>
-</table>
-<h3>Problemas do Docker / Container</h3>
-<table>
-<tr><th>Erro</th><th>Causa</th><th>Solução</th></tr>
-<tr><th>`exec entrypoint.sh: no such file or directory`</th><th>Terminações de linha CRLF no entrypoint.sh</th><th>**Corrigido automaticamente** pelo Dockerfile (`sed -i &#x27;s/\r$//&#x27;`). Se ainda acontecer: abra o `entrypoint.sh` no VS Code → mude CRLF para LF (canto inferior direito) → salve → rebuild</th></tr>
-<tr><th>`error: unknown option &#x27;--foreground&#x27;`</th><th>Sintaxe de comando antiga</th><th>O CMD deve ser `[&quot;moltbot&quot;, &quot;gateway&quot;, &quot;run&quot;]` — atualize seu Dockerfile</th></tr>
-<tr><th>`npm error: spawn git ENOENT`</th><th>Git não está na imagem Docker</th><th>Git está incluído neste Dockerfile. Se estiver usando uma imagem customizada, adicione `git` no `apt-get install`</th></tr>
-<tr><th>Container fica reiniciando</th><th>Vários — verifique os logs</th><th>`docker compose logs --tail 50` e procure o erro</th></tr>
-<tr><th>Gateway vincula a 127.0.0.1 dentro do container</th><th>Bind padrão é loopback</th><th>**Corrigido automaticamente** pelo entrypoint.sh (define `bind: &quot;lan&quot;`). Docker precisa de 0.0.0.0 dentro, mas o `docker-compose.yml` restringe acesso do host a 127.0.0.1</th></tr>
-<tr><th>Logs em /tmp desaparecem</th><th>tmpfs limpa ao reiniciar</th><th>Logs são armazenados no volume `/home/moltbot/logs` (NÃO em /tmp). Isso já é o padrão.</th></tr>
-</table>
-<h3>Problemas Gerais</h3>
-<table>
-<tr><th>Problema</th><th>Solução</th></tr>
-<tr><th>Bot não responde mensagens</th><th>Verifique os logs: `docker compose logs -f`. Confirme que as chaves de API e token do bot estão corretos.</th></tr>
-<tr><th>Erros de API / rate limiting</th><th>Verifique se as chaves de API no `.env` estão corretas e têm créditos</th></tr>
-<tr><th>Não consegue acessar o webchat remotamente</th><th>Use túnel SSH: `ssh -L 18789:localhost:18789 user@server`</th></tr>
-<tr><th>Bot responde devagar</th><th>Verifique sua conexão com a internet; considere um modelo de LLM mais rápido</th></tr>
-<tr><th>Mensagem &quot;Pairing required&quot;</th><th>Isso é esperado — aprove com `clawdbot pairing approve &lt;channel&gt; &lt;code&gt;`</th></tr>
-<tr><th>Mudanças de config não aplicadas</th><th>Reinicie: `docker compose restart`</th></tr>
-</table>
-<h3>Problemas de Túnel SSH / Acesso Remoto</h3>
-<p>Se você não consegue acessar o webchat localmente na sua máquina após criar um túnel SSH, siga estes passos:</p>
-<p><strong>1. Remova a chave SSH antiga (se o IP do servidor mudou):</strong></p>
-<pre>
+</pre> <p>> ⚠️ <strong>Use nomes exatos:</strong> Modelos devem SEMPRE incluir o prefixo <code>openrouter/</code> seguido do provedor (ex: <code>openrouter/anthropic/</code>, <code>openrouter/openai/</code>, <code>openrouter/google/</code>).</p> <p>---</p> <h2>💻 Requisitos</h2> <table> <tr><th>Recurso</th><th>Mínimo</th><th>Recomendado</th></tr> <tr><th>**RAM**</th><th>2 GB</th><th>4 GB (com Whisper)</th></tr> <tr><th>**Disco**</th><th>5 GB</th><th>10+ GB</th></tr> <tr><th>**CPU**</th><th>1 core</th><th>2+ cores</th></tr> <tr><th>**Docker**</th><th>Engine 24+ / Compose v2+</th><th>Última versão estável</th></tr> <tr><th>**SO**</th><th>Linux, macOS, Windows 10+</th><th>Ubuntu 22.04+ / macOS 13+</th></tr> <tr><th>**Rede**</th><th>Acesso à internet</th><th>Banda larga estável</th></tr> </table> <p>---</p> <h2>🔧 Solução de Problemas</h2> <h3>Problemas no Windows</h3> <table> <tr><th>Erro</th><th>Causa</th><th>Solução</th></tr> <tr><th>`open //./pipe/dockerDesktopLinuxEngine: O sistema não pode encontrar o arquivo`</th><th>Docker Desktop não está rodando</th><th>Abra o Docker Desktop pelo menu Iniciar, espere por &quot;Docker is running&quot;</th></tr> <tr><th>`.env not found`</th><th>Arquivo de config faltando</th><th>Execute `copy .env.example .env` e depois `notepad .env`</th></tr> <tr><th>`the attribute version is obsolete`</th><th>Formato antigo do docker-compose</th><th>Aviso inofensivo — ignore (este repo não usa `version:`)</th></tr> <tr><th>`WSL docker-desktop Stopped`</th><th>WSL não iniciou</th><th>Abra o Docker Desktop — ele inicia o WSL automaticamente</th></tr> <tr><th>Build trava ou falha</th><th>RAM insuficiente</th><th>Docker Desktop → Settings → Resources → aumente para 4GB+</th></tr> <tr><th>`exec entrypoint.sh: no such file or directory`</th><th>Terminações de linha CRLF do Windows</th><th>Clone o repo novamente: `git config --global core.autocrlf input` e depois `git clone`</th></tr> <tr><th>`npm ERR! Error while executing`</th><th>Problemas de rede/proxy</th><th>Verifique sua conexão com a internet; se estiver atrás de proxy, configure as opções de proxy do Docker</th></tr> </table> <h3>Problemas no Linux / Mac</h3> <table> <tr><th>Erro</th><th>Causa</th><th>Solução</th></tr> <tr><th>`permission denied`</th><th>Não está no grupo docker</th><th>`sudo usermod -aG docker $USER` e depois **faça logout e login novamente**</th></tr> <tr><th>`port already in use`</th><th>Outro serviço na porta 18789</th><th>Mude a porta no `docker-compose.yml` ou pare o outro serviço</th></tr> <tr><th>`no space left on device`</th><th>Disco cheio</th><th>`docker system prune -a` para limpar imagens antigas</th></tr> <tr><th>Build falha em Mac ARM</th><th>Incompatibilidade de arquitetura</th><th>Geralmente funciona; se tiver problemas, tente `docker compose build --platform linux/amd64`</th></tr> </table> <h3>Problemas do Docker / Container</h3> <table> <tr><th>Erro</th><th>Causa</th><th>Solução</th></tr> <tr><th>`exec entrypoint.sh: no such file or directory`</th><th>Terminações de linha CRLF no entrypoint.sh</th><th>**Corrigido automaticamente** pelo Dockerfile (`sed -i &#x27;s/\r$//&#x27;`). Se ainda acontecer: abra o `entrypoint.sh` no VS Code → mude CRLF para LF (canto inferior direito) → salve → rebuild</th></tr> <tr><th>`error: unknown option &#x27;--foreground&#x27;`</th><th>Sintaxe de comando antiga</th><th>O CMD deve ser `[&quot;moltbot&quot;, &quot;gateway&quot;, &quot;run&quot;]` — atualize seu Dockerfile</th></tr> <tr><th>`npm error: spawn git ENOENT`</th><th>Git não está na imagem Docker</th><th>Git está incluído neste Dockerfile. Se estiver usando uma imagem customizada, adicione `git` no `apt-get install`</th></tr> <tr><th>Container fica reiniciando</th><th>Vários — verifique os logs</th><th>`docker compose logs --tail 50` e procure o erro</th></tr> <tr><th>Gateway vincula a 127.0.0.1 dentro do container</th><th>Bind padrão é loopback</th><th>**Corrigido automaticamente** pelo entrypoint.sh (define `bind: &quot;lan&quot;`). Docker precisa de 0.0.0.0 dentro, mas o `docker-compose.yml` restringe acesso do host a 127.0.0.1</th></tr> <tr><th>Logs em /tmp desaparecem</th><th>tmpfs limpa ao reiniciar</th><th>Logs são armazenados no volume `/home/moltbot/logs` (NÃO em /tmp). Isso já é o padrão.</th></tr> </table> <h3>Problemas Gerais</h3> <table> <tr><th>Problema</th><th>Solução</th></tr> <tr><th>Bot não responde mensagens</th><th>Verifique os logs: `docker compose logs -f`. Confirme que as chaves de API e token do bot estão corretos.</th></tr> <tr><th>Erros de API / rate limiting</th><th>Verifique se as chaves de API no `.env` estão corretas e têm créditos</th></tr> <tr><th>Não consegue acessar o webchat remotamente</th><th>Use túnel SSH: `ssh -L 18789:localhost:18789 user@server`</th></tr> <tr><th>Bot responde devagar</th><th>Verifique sua conexão com a internet; considere um modelo de LLM mais rápido</th></tr> <tr><th>Mensagem &quot;Pairing required&quot;</th><th>Isso é esperado — aprove com `clawdbot pairing approve &lt;channel&gt; &lt;code&gt;`</th></tr> <tr><th>Mudanças de config não aplicadas</th><th>Reinicie: `docker compose restart`</th></tr> </table> <h3>Problemas de Túnel SSH / Acesso Remoto</h3> <p>Se você não consegue acessar o webchat localmente na sua máquina após criar um túnel SSH, siga estes passos:</p> <p><strong>1. Remova a chave SSH antiga (se o IP do servidor mudou):</strong></p> <pre>
 ssh-keygen -R seu-servidor-ip
-</pre>
-<p><strong>2. Teste a conexão SSH:</strong></p>
-<pre>
+</pre> <p><strong>2. Teste a conexão SSH:</strong></p> <pre>
 ssh -o StrictHostKeyChecking=accept-new -o BatchMode=yes usuario@seu-servidor-ip &quot;echo &#x27;Conexão SSH OK!&#x27; &amp;&amp; hostname&quot;
-</pre>
-<p>> 💡 Se falhar, adicione sua chave pública ao <code>~/.ssh/authorized_keys</code> do servidor.</p>
-<p><strong>3. Crie o túnel SSH:</strong></p>
-<pre>
+</pre> <p>> 💡 Se falhar, adicione sua chave pública ao <code>~/.ssh/authorized_keys</code> do servidor.</p> <p><strong>3. Crie o túnel SSH:</strong></p> <pre>
 # Túnel em foreground (fecha quando você sair do terminal)
 ssh -L 18789:127.0.0.1:18789 usuario@seu-servidor-ip
 
 # Túnel em background (roda silenciosamente)
 ssh -f -N -L 18789:127.0.0.1:18789 usuario@seu-servidor-ip
-</pre>
-<p><strong>4. Acesse o webchat:</strong></p>
-<pre>
+</pre> <p><strong>4. Acesse o webchat:</strong></p> <pre>
 http://127.0.0.1:18789/chat
-</pre>
-<table>
-<tr><th>Problema</th><th>Causa</th><th>Solução</th></tr>
-<tr><th>`WARNING: REMOTE HOST IDENTIFICATION HAS CHANGED`</th><th>IP do servidor mudou ou reinstalou</th><th>`ssh-keygen -R seu-servidor-ip` e reconecte</th></tr>
-<tr><th>`Permission denied (publickey)`</th><th>Chave SSH não configurada</th><th>Adicione sua chave pública ao servidor: `ssh-copy-id usuario@servidor`</th></tr>
-<tr><th>`Connection refused` na porta 18789</th><th>Túnel não criado ou container parado</th><th>Verifique se o túnel está ativo e se o container está rodando</th></tr>
-<tr><th>`bind: Address already in use`</th><th>Porta local já em uso</th><th>Use outra porta: `ssh -L 18790:127.0.0.1:18789 ...` e acesse via `http://127.0.0.1:18790/chat`</th></tr>
-</table>
-<h3>Problemas de Configuração</h3>
-<table>
-<tr><th>Problema</th><th>Causa</th><th>Solução</th></tr>
-<tr><th>**&quot;Unknown model: anthropic/claude-sonnet-4.5&quot;**</th><th>Falta o prefixo `openrouter/`</th><th>Use `openrouter/anthropic/claude-sonnet-4.5` (sempre inclua o prefixo `openrouter/`). Veja [SETUP-OPENROUTER.md](SETUP-OPENROUTER.md) para mais detalhes.</th></tr>
-<tr><th>**Bot não responde após mudar o modelo**</th><th>Config corrompida ou modelo inválido</th><th>Execute `docker compose down -v` (⚠️ apaga dados), depois `docker compose up -d` para começar do zero</th></tr>
-<tr><th>**Mudanças no .env não aplicadas**</th><th>`docker compose restart` não recarrega variáveis de ambiente</th><th>Use `docker compose down &amp;&amp; docker compose up -d` para recarregar o `.env`</th></tr>
-<tr><th>**Config manual não funciona**</th><th>Edição manual causou inconsistências</th><th>⚠️ **NÃO edite** `/home/moltbot/.clawdbot/clawdbot.json` manualmente. Deixe o `entrypoint.sh` configurar automaticamente via variáveis de ambiente no `.env`</th></tr>
-<tr><th>**&quot;No API key found for provider &#x27;anthropic&#x27;&quot;**</th><th>Falta o prefixo `openrouter/` no modelo</th><th>Sempre use modelos com prefixo `openrouter/`, ex: `openrouter/anthropic/claude-sonnet-4.5`. Consulte [SETUP-OPENROUTER.md](SETUP-OPENROUTER.md).</th></tr>
-</table>
-<p>> 💡 <strong>Melhor prática:</strong> Configure tudo via arquivo <code>.env</code> e deixe o <code>entrypoint.sh</code> fazer a configuração automática. Evite editar <code>clawdbot.json</code> manualmente!</p>
-<p>---</p>
-<h2>🔄 Migração do Clawdbot</h2>
-<p>Se você está atualizando do setup antigo <code>docker-clawdbot</code>, aqui está o que mudou:</p>
-<h3>O que é diferente:</h3>
-<table>
-<tr><th>Antigo (Clawdbot)</th><th>Novo (Moltbot)</th></tr>
-<tr><th>Pacote: `clawdbot` (npm)</th><th>Pacote: `moltbot` (npm)</th></tr>
-<tr><th>CLI: `clawdbot`</th><th>CLI: `moltbot`</th></tr>
-<tr><th>Comando: `clawdbot gateway start --foreground`</th><th>Comando: `moltbot gateway run`</th></tr>
-<tr><th>Repo: `linnoff88-dev/docker-clawdbot`</th><th>Repo: `linnoff88-dev/docker-moltbot`</th></tr>
-<tr><th>Docs: `docs.clawd.bot`</th><th>Docs: `docs.molt.bot` (redirects funcionam)</th></tr>
-<tr><th>Dir de config: `~/.clawdbot`</th><th>Dir de config: `~/.moltbot` (com fallback para `~/.clawdbot`)</th></tr>
-<tr><th>Usuário: `clawdbot`</th><th>Usuário: `moltbot`</th></tr>
-<tr><th>Container: `clawdbot`</th><th>Container: `moltbot`</th></tr>
-</table>
-<h3>Passos da migração:</h3>
-<p>1. <strong>Faça backup dos seus dados:</strong></p>
-<pre>
+</pre> <table> <tr><th>Problema</th><th>Causa</th><th>Solução</th></tr> <tr><th>`WARNING: REMOTE HOST IDENTIFICATION HAS CHANGED`</th><th>IP do servidor mudou ou reinstalou</th><th>`ssh-keygen -R seu-servidor-ip` e reconecte</th></tr> <tr><th>`Permission denied (publickey)`</th><th>Chave SSH não configurada</th><th>Adicione sua chave pública ao servidor: `ssh-copy-id usuario@servidor`</th></tr> <tr><th>`Connection refused` na porta 18789</th><th>Túnel não criado ou container parado</th><th>Verifique se o túnel está ativo e se o container está rodando</th></tr> <tr><th>`bind: Address already in use`</th><th>Porta local já em uso</th><th>Use outra porta: `ssh -L 18790:127.0.0.1:18789 ...` e acesse via `http://127.0.0.1:18790/chat`</th></tr> </table> <h3>Problemas de Configuração</h3> <table> <tr><th>Problema</th><th>Causa</th><th>Solução</th></tr> <tr><th>**&quot;Unknown model: anthropic/claude-sonnet-4.5&quot;**</th><th>Falta o prefixo `openrouter/`</th><th>Use `openrouter/anthropic/claude-sonnet-4.5` (sempre inclua o prefixo `openrouter/`). Veja [https://linnoff88-dev.github.io/arckhe-docker-moltbot-open/guia/](https://linnoff88-dev.github.io/arckhe-docker-moltbot-open/guia/) para mais detalhes.</th></tr> <tr><th>**Bot não responde após mudar o modelo**</th><th>Config corrompida ou modelo inválido</th><th>Execute `docker compose down -v` (⚠️ apaga dados), depois `docker compose up -d` para começar do zero</th></tr> <tr><th>**Mudanças no .env não aplicadas**</th><th>`docker compose restart` não recarrega variáveis de ambiente</th><th>Use `docker compose down &amp;&amp; docker compose up -d` para recarregar o `.env`</th></tr> <tr><th>**Config manual não funciona**</th><th>Edição manual causou inconsistências</th><th>⚠️ **NÃO edite** `/home/moltbot/.clawdbot/clawdbot.json` manualmente. Deixe o `entrypoint.sh` configurar automaticamente via variáveis de ambiente no `.env`</th></tr> <tr><th>**&quot;No API key found for provider &#x27;anthropic&#x27;&quot;**</th><th>Falta o prefixo `openrouter/` no modelo</th><th>Sempre use modelos com prefixo `openrouter/`, ex: `openrouter/anthropic/claude-sonnet-4.5`. Consulte [https://linnoff88-dev.github.io/arckhe-docker-moltbot-open/guia/](https://linnoff88-dev.github.io/arckhe-docker-moltbot-open/guia/).</th></tr> </table> <p>> 💡 <strong>Melhor prática:</strong> Configure tudo via arquivo <code>.env</code> e deixe o <code>entrypoint.sh</code> fazer a configuração automática. Evite editar <code>clawdbot.json</code> manualmente!</p> <p>---</p> <h2>🔄 Migração do Clawdbot</h2> <p>Se você está atualizando do setup antigo <code>docker-clawdbot</code>, aqui está o que mudou:</p> <h3>O que é diferente:</h3> <table> <tr><th>Antigo (Clawdbot)</th><th>Novo (Moltbot)</th></tr> <tr><th>Pacote: `clawdbot` (npm)</th><th>Pacote: `moltbot` (npm)</th></tr> <tr><th>CLI: `clawdbot`</th><th>CLI: `moltbot`</th></tr> <tr><th>Comando: `clawdbot gateway start --foreground`</th><th>Comando: `moltbot gateway run`</th></tr> <tr><th>Repo: `linnoff88-dev/docker-clawdbot`</th><th>Repo: `linnoff88-dev/docker-moltbot`</th></tr> <tr><th>Docs: `docs.clawd.bot`</th><th>Docs: `docs.molt.bot` (redirects funcionam)</th></tr> <tr><th>Dir de config: `~/.clawdbot`</th><th>Dir de config: `~/.moltbot` (com fallback para `~/.clawdbot`)</th></tr> <tr><th>Usuário: `clawdbot`</th><th>Usuário: `moltbot`</th></tr> <tr><th>Container: `clawdbot`</th><th>Container: `moltbot`</th></tr> </table> <h3>Passos da migração:</h3> <p>1. <strong>Faça backup dos seus dados:</strong></p> <pre>
    # Do setup antigo
    cd docker-clawdbot
    docker run --rm -v clawdbot-data:/data -v $(pwd):/backup alpine tar czf /backup/clawdbot-data-backup.tar.gz -C /data .
    docker run --rm -v clawdbot-workspace:/data -v $(pwd):/backup alpine tar czf /backup/clawdbot-workspace-backup.tar.gz -C /data .
-</pre>
-<p>2. <strong>Pare o container antigo:</strong></p>
-<pre>
+</pre> <p>2. <strong>Pare o container antigo:</strong></p> <pre>
    cd docker-clawdbot
    docker compose down
-</pre>
-<p>3. <strong>Clone o novo repo:</strong></p>
-<pre>
+</pre> <p>3. <strong>Clone o novo repo:</strong></p> <pre>
    git clone https://github.com/linnoff88-dev/arckhe-docker-moltbot-open.git
    cd docker-moltbot-open
-</pre>
-<p>4. <strong>Copie seu .env:</strong></p>
-<pre>
+</pre> <p>4. <strong>Copie seu .env:</strong></p> <pre>
    cp ../docker-clawdbot/.env .env
-</pre>
-<p>5. <strong>Inicie o novo container:</strong></p>
-<pre>
+</pre> <p>5. <strong>Inicie o novo container:</strong></p> <pre>
    docker compose up -d
-</pre>
-<p>6. <strong>Restaure os dados (opcional):</strong></p>
-<pre>
+</pre> <p>6. <strong>Restaure os dados (opcional):</strong></p> <pre>
    # Restaurar workspace
    docker run --rm -v moltbot-workspace:/data -v $(pwd):/backup alpine tar xzf /backup/clawdbot-workspace-backup.tar.gz -C /data
-</pre>
-<h3>Notas de compatibilidade:</h3>
-<ul>
-<li>O pacote npm antigo <code>clawdbot</code> agora é um <strong>shim</strong> que redireciona para <code>moltbot</code></li>
-<li>Seus arquivos de config existentes são compatíveis — o Moltbot faz fallback para <code>~/.clawdbot</code> se <code>~/.moltbot</code> não existir</li>
-<li>Tokens de bot do Telegram, aprovações de pareamento e chaves de API são mantidos sem alteração</li>
-<li>Pode ser necessário <strong>re-parear</strong> em alguns canais após a migração</li>
-</ul>
-<h3>Problemas conhecidos corrigidos nesta versão:</h3>
-<ul>
-<li>✅ Pacote <code>git</code> incluído no Dockerfile (estava faltando → npm install falhava)</li>
-<li>✅ Terminações de linha CRLF corrigidas automaticamente pelo Dockerfile + <code>.gitattributes</code> (causava "no such file" no Windows)</li>
-<li>✅ Gateway vincula a <code>lan</code> dentro do container (estava vinculando a 127.0.0.1 → inacessível do host)</li>
-<li>✅ Comando correto: <code>moltbot gateway run</code> (era <code>clawdbot gateway start --foreground</code>)</li>
-<li>✅ Logs em volume <code>/home/moltbot/logs</code> (estava em /tmp → perdido ao reiniciar)</li>
-<li>✅ <code>.dockerignore</code> e <code>.gitignore</code> incluídos</li>
-</ul>
-<p>---</p>
-<h2>🤝 Contribuindo</h2>
-<p>PRs são bem-vindos! Siga o checklist de segurança em <a href="SECURITY.md">SECURITY.md</a>.</p>
-<p>1. Faça fork do repo</p>
-<p>2. Crie uma branch de feature: <code>git checkout -b my-feature</code></p>
-<p>3. Faça commit das suas mudanças: <code>git commit -m 'Add my feature'</code></p>
-<p>4. Faça push: <code>git push origin my-feature</code></p>
-<p>5. Abra um Pull Request</p>
-<h3>Diretrizes:</h3>
-<ul>
-<li>Mantenha as boas práticas de segurança em mente</li>
-<li>Teste no Linux e Windows se possível</li>
-<li>Atualize a documentação para qualquer mudança voltada ao usuário</li>
-<li>Siga o estilo de código existente</li>
-</ul>
-<p>---</p>
-<h2>📜 Licença</h2>
-<p><a href="LICENSE">MIT</a> — use como quiser.</p>
-<p>---</p>
-<p><a href="https://molt.bot">molt.bot</a> •</p>
-<p><a href="https://docs.molt.bot">Documentação</a> •</p>
-<p><a href="https://discord.gg/clawd">Discord</a> •</p>
-<p><a href="https://github.com/moltbot/moltbot">GitHub</a></p>
-<p></p></p>
-</div>
-<div class="rodape">ARCKHÉ AI · <a href="https://github.com/linnoff88-dev/arckhe-docker-moltbot-open">arckhe-docker-moltbot-open</a></div>
-</body>
-</html>
+</pre> <h3>Notas de compatibilidade:</h3> <ul> <li>O pacote npm antigo <code>clawdbot</code> agora é um <strong>shim</strong> que redireciona para <code>moltbot</code></li> <li>Seus arquivos de config existentes são compatíveis — o Moltbot faz fallback para <code>~/.clawdbot</code> se <code>~/.moltbot</code> não existir</li> <li>Tokens de bot do Telegram, aprovações de pareamento e chaves de API são mantidos sem alteração</li> <li>Pode ser necessário <strong>re-parear</strong> em alguns canais após a migração</li> </ul> <h3>Problemas conhecidos corrigidos nesta versão:</h3> <ul> <li>✅ Pacote <code>git</code> incluído no Dockerfile (estava faltando → npm install falhava)</li> <li>✅ Terminações de linha CRLF corrigidas automaticamente pelo Dockerfile + <code>.gitattributes</code> (causava "no such file" no Windows)</li> <li>✅ Gateway vincula a <code>lan</code> dentro do container (estava vinculando a 127.0.0.1 → inacessível do host)</li> <li>✅ Comando correto: <code>moltbot gateway run</code> (era <code>clawdbot gateway start --foreground</code>)</li> <li>✅ Logs em volume <code>/home/moltbot/logs</code> (estava em /tmp → perdido ao reiniciar)</li> <li>✅ <code>.dockerignore</code> e <code>.gitignore</code> incluídos</li> </ul> <p>---</p> <h2>🤝 Contribuindo</h2> <p>PRs são bem-vindos! Siga o checklist de segurança em <a href="https://linnoff88-dev.github.io/arckhe-docker-moltbot-open/guia/">https://linnoff88-dev.github.io/arckhe-docker-moltbot-open/guia/</a>.</p> <p>1. Faça fork do repo</p> <p>2. Crie uma branch de feature: <code>git checkout -b my-feature</code></p> <p>3. Faça commit das suas mudanças: <code>git commit -m 'Add my feature'</code></p> <p>4. Faça push: <code>git push origin my-feature</code></p> <p>5. Abra um Pull Request</p> <h3>Diretrizes:</h3> <ul> <li>Mantenha as boas práticas de segurança em mente</li> <li>Teste no Linux e Windows se possível</li> <li>Atualize a documentação para qualquer mudança voltada ao usuário</li> <li>Siga o estilo de código existente</li> </ul> <p>---</p> <h2>📜 Licença</h2> <p><a href="https://linnoff88-dev.github.io/arckhe-docker-moltbot-open/guia/">MIT</a> — use como quiser.</p> <p>---</p> <p><a href="https://molt.bot">molt.bot</a> •</p> <p><a href="https://docs.molt.bot">Documentação</a> •</p> <p><a href="https://discord.gg/clawd">Discord</a> •</p> <p><a href="https://github.com/moltbot/moltbot">GitHub</a></p> <p></p><p></p> </div> <div class="rodape">ARCKHÉ AI · <a href="https://github.com/linnoff88-dev/arckhe-docker-moltbot-open">arckhe-docker-moltbot-open</a></div> <script> (function () {
+  try {
+    var DEF = { theme: 'papel', font: 'serif', fontScale: 100, lineWidth: 66 };
+    var p = {};
+    try { var raw = localStorage.getItem('arckhe.prefs');
+      if (raw) { var j = JSON.parse(raw); if (j && typeof j === 'object') p = j; } } catch (e) {}
+    var html = document.documentElement;
+    function set(k, v) { p[k] = v; try { localStorage.setItem('arckhe.prefs', JSON.stringify(p)); } catch (e) {} apply(); }
+    function apply() {
+      var t = p.theme || DEF.theme; if (t === 'dark') t = 'escuro';
+      var f = p.font || DEF.font; var s = p.fontScale || DEF.fontScale; var w = p.lineWidth || DEF.lineWidth;
+      html.setAttribute('data-theme', t);
+      try { html.style.colorScheme = (t === 'escuro') ? 'dark' : 'light'; } catch (e) {}
+      html.setAttribute('data-font', f);
+      html.setAttribute('data-fontscale', String(s));
+      html.setAttribute('data-line-width', String(w));
+      var sel = '[data-arckhe-set-theme],[data-arckhe-set-font],[data-arckhe-set-fontscale],[data-arckhe-set-linewidth]';
+      document.querySelectorAll(sel).forEach(function (b) {
+        var key, val;
+        if (b.hasAttribute('data-arckhe-set-theme')) { key = 'theme'; val = b.getAttribute('data-arckhe-set-theme'); }
+        else if (b.hasAttribute('data-arckhe-set-font')) { key = 'font'; val = b.getAttribute('data-arckhe-set-font'); }
+        else if (b.hasAttribute('data-arckhe-set-fontscale')) { key = 'fontScale'; val = b.getAttribute('data-arckhe-set-fontscale'); }
+        else { key = 'lineWidth'; val = b.getAttribute('data-arckhe-set-linewidth'); }
+        var cur = p[key] != null ? String(p[key]) : String(DEF[key]);
+        if (key === 'theme' && cur === 'dark') cur = 'escuro';
+        var on = cur === String(val);
+        b.setAttribute('aria-pressed', on ? 'true' : 'false');
+        b.classList.toggle('is-active', on);
+      });
+    }
+    document.addEventListener('click', function (e) {
+      var b = e.target.closest('[data-arckhe-set-theme],[data-arckhe-set-font],[data-arckhe-set-fontscale],[data-arckhe-set-linewidth]');
+      if (!b) return;
+      if (b.hasAttribute('data-arckhe-set-theme')) set('theme', b.getAttribute('data-arckhe-set-theme'));
+      else if (b.hasAttribute('data-arckhe-set-font')) set('font', b.getAttribute('data-arckhe-set-font'));
+      else if (b.hasAttribute('data-arckhe-set-fontscale')) set('fontScale', +b.getAttribute('data-arckhe-set-fontscale'));
+      else set('lineWidth', +b.getAttribute('data-arckhe-set-linewidth'));
+    });
+    apply();
+  } catch (err) {}
+})(); </script>
+</body> </html> 
