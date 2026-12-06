@@ -1,4 +1,4 @@
-[![arckhe-docker-moltbot-open — ARCKHÉ AI](capa/capa.png)](https://linnoff88-dev.github.io/arckhe-docker-moltbot-open/)
+[![arckhe-docker-moltbot-open — ARCKHÉ AI](capa/capa.png)](https://linnoff88-dev.github.io/arckhe-docker-moltbot-open/guia/)
 
 <p align="center">
   <img src="assets/moltbot-migration.jpg" alt="ClawdBot → MoltBot" width="100%">
